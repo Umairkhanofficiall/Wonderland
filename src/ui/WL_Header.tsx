@@ -11,14 +11,14 @@ const WL_Header = ({ heading, MenuPress, NotificationPress, ThemePress }: any) =
 
             <View style={styles.FD_R}>
                 <Pressable
-                    style={styles.f1}
+                    style={styles.fhalf}
                     onPress={() => MenuPress()}
                 >
                     <MenuIcon />
                 </Pressable>
 
 
-                <View style={{ flex: 1, alignItems: "center", justifyContent: 'flex-end' }}>
+                <View style={{ flex: 3, alignItems: "center", justifyContent: 'flex-end' }}>
                     <Pay_Heading Title={heading} />
                 </View>
                 <View

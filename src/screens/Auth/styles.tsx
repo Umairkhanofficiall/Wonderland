@@ -133,7 +133,7 @@ export default StyleSheet.create({
     marginBottom: rfSpacing.l,
     //  backgroundColor: "green"
   },
-    JC_E_MB_L: {
+  JC_E_MB_L: {
     // flex: 1,
     justifyContent: 'flex-end',
     marginBottom: rfSpacing.l,
@@ -144,6 +144,16 @@ export default StyleSheet.create({
     flexDirection: 'row',
     gap: rfSpacing.l
   },
+
+  // WMS DashBoard
+  FD_R_MH_4_MT_4_G_5: {
+    flexDirection: 'row',
+    marginHorizontal: rfSpacing['4xl'],
+    marginTop: rfSpacing['4xl'],
+    gap: 5
+  },
+
+
 
   //Profile  WL
   inputTitle: {
