@@ -36,12 +36,13 @@ import Pay_Heading from '../../../ui/Pay_Heading';
 import Pay_DescriptionC from '../../../ui/Pay_DescriptionC';
 import Logo from '../../../assets/_Login/LogoSVG';
 import colors from '../../../theme/colors';
-import WL_Input from '../../../ui/WL_Input';
+import WL_IconInput from '../../../ui/WL_IconInput';
 import WL_PrimaryButton from '../../../ui/WL_PrimaryButton';
 import WL_RoleSelector from '../../../ui/WL_RoleSelector';
 import WL_PasswordInput from '../../../ui/WL_InputPassword';
-import WL_EmailInput from '../../../ui/WL_Input';
+import WL_EmailInput from '../../../ui/WL_IconInput';
 import FaceLogin from '../../../assets/_Login/FaceLogin';
+import EmailIcon from '../../../assets/_Login/EmailIcon';
 interface userData {
   $id: string;
   active: null;
@@ -95,7 +96,10 @@ export const Login: React.FC<Props> = props => {
   const { setUserAuthentic, Data, setData, UserType, setUserType }: any =
     useContext(EcomContext);
 
+  const [email, setEmail] = useState('');
+
   const [selectedRole, setSelectedRole] = useState('User');
+
 
   const [hidePass, setHidePass] = useState(true);
   const [isLoading, setisLoading] = useState(false);
@@ -195,8 +199,14 @@ export const Login: React.FC<Props> = props => {
             touched,
           }) => (
             <>
-
-              <WL_EmailInput />
+              <WL_IconInput
+                LeftIcon={EmailIcon}
+                keyboardType={"email-address"}
+                state={email}
+                setState={setEmail}
+                isEditAble={true}
+                placeholder={'Email'}
+              />
               <WL_PasswordInput />
 
 
@@ -228,10 +238,10 @@ export const Login: React.FC<Props> = props => {
                 style={styles.F1_JC_E_MB_L}>
                 <WL_PrimaryButton
                   Title="Sign in"
-                //  PressFun={handleSubmit} TwoFA
-                //  PressFun={() => props.navigation.navigate('TwoFA')}
-                // PressFun={() => props.navigation.navigate('SignUp')}
-                     PressFun={() => setUserAuthentic(true)}
+                  //  PressFun={handleSubmit} TwoFA
+                  //  PressFun={() => props.navigation.navigate('TwoFA')}
+                  // PressFun={() => props.navigation.navigate('SignUp')}
+                  PressFun={() => setUserAuthentic(true)}
                 />
               </View>
             </>

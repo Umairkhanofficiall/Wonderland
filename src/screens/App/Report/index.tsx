@@ -24,13 +24,13 @@ export const ReportMain = ({ navigation }: any) => {
 
   return (
     <Screen>
-      {/* <WL_Header
+       <WL_Header
         heading={'Report'}
         MenuPress={() => navigation.dispatch(DrawerActions.openDrawer())}
         NotificationPress={() => Alert.alert('NotificationPress')}
         ThemePress={() => Alert.alert('ThemePress')}
-      /> */}
-      <WL_HeaderProfile />
+      /> 
+      {/* <WL_HeaderProfile /> */}
     </Screen>
   );
 };

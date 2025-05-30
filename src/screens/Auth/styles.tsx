@@ -133,12 +133,40 @@ export default StyleSheet.create({
     marginBottom: rfSpacing.l,
     //  backgroundColor: "green"
   },
+    JC_E_MB_L: {
+    // flex: 1,
+    justifyContent: 'flex-end',
+    marginBottom: rfSpacing.l,
+    //  backgroundColor: "green"
+  },
   F1_FD_R_G_L: {
     flex: 1,
     flexDirection: 'row',
     gap: rfSpacing.l
   },
 
+  //Profile  WL
+  inputTitle: {
+    marginHorizontal: rfSpacing['5xl'],
+    fontWeight: '600', fontSize: rfSpacing.l,
+    color: colors.WL_DescLightGray
+  },
+
+  logout: {
+    flexDirection: 'row',
+    // backgroundColor: "green",
+    // alignItems: 'center',
+    // height:'auto',
+    flex: 1,
+    padding: rfSpacing.xxl,
+    borderTopWidth: 1,
+    borderColor: '#eee',
+  },
+  logoutText: {
+    color: colors.WL_Red,
+    marginLeft: rfSpacing.xl,
+    fontSize: rfSpacing.xl,
+  },
 
   MV_L: {
     marginVertical: rfSpacing.m

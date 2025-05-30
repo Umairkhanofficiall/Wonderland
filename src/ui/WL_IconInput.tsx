@@ -4,18 +4,19 @@ import EmailIcon from '../assets/_Login/EmailIcon';
 import rfSpacing from '../theme/rfSpacing';
 import colors from '../theme/colors';
 
-const WL_EmailInput = () => {
-    const [password, setPassword] = useState('');
+const WL_IconInput = ({ LeftIcon, keyboardType, state, setState, isEditAble, placeholder }: any) => {
+    //  const [password, setPassword] = useState('');
 
     return (
         <View style={styles.container}>
-            <EmailIcon />
+            <LeftIcon />
             <TextInput
                 style={styles.input}
-                placeholder="Email"
-                //   secureTextEntry={secureText}
-                value={password}
-                onChangeText={setPassword}
+                placeholder={placeholder}
+                keyboardType={keyboardType}
+                editable={isEditAble}
+                value={state}
+                onChangeText={setState}
                 placeholderTextColor="#888"
             />
 
@@ -40,8 +41,8 @@ const styles = StyleSheet.create({
     },
     input: {
         flex: 1,
-     //   paddingVertical: rfSpacing.m,
-        fontSize: rfSpacing.xxl,
+        //   paddingVertical: rfSpacing.m,
+        fontSize: rfSpacing.xl,
         color: colors.WL_HeadingColor,
         paddingLeft: rfSpacing['4xl'],
     },
@@ -50,4 +51,4 @@ const styles = StyleSheet.create({
     },
 });
 
-export default WL_EmailInput;
+export default WL_IconInput;

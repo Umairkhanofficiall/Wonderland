@@ -11,22 +11,23 @@ import ThemeIcon from '../assets/_Header/ThemeIcon';
 import MenuIcon from '../assets/_Header/MenuIcon';
 import colors from '../theme/colors';
 import rfSpacing from '../theme/rfSpacing';
+import MenuIconWhite from '../assets/_Header/MenuIconWhite';
+import ThemeIconWhite from '../assets/_Header/ThemeIconWhite';
+import ProfileEditIcon from '../assets/_Header/ProfileEditIcon';
 
-const WL_HeaderProfile = ({ }) => {
+const WL_HeaderProfile = ({ title,MenuPress,ThemePress}:any) => {
     return (
        <View style={styles.container}>
       <StatusBar backgroundColor='#0B6FD1' barStyle="light-content" />
 
       {/* Blue Header */}
       <View style={styles.header}>
-        <TouchableOpacity 
-      //  onPress={() => navigation?.openDrawer?.()}
-        >
-          <MenuIcon />
+        <TouchableOpacity  onPress={() => MenuPress()}>
+          <MenuIconWhite />
         </TouchableOpacity>
-        <Text style={styles.title}>Profile</Text>
-        <TouchableOpacity>
-          <ThemeIcon />
+        <Text style={styles.title}>{title}</Text>
+      <TouchableOpacity  onPress={() => ThemePress()}>
+          <ThemeIconWhite />
         </TouchableOpacity>
       </View>
 
@@ -40,6 +41,7 @@ const WL_HeaderProfile = ({ }) => {
             style={styles.avatar}
           />
           <TouchableOpacity style={styles.editAvatar}>
+            <ProfileEditIcon />
             {/* <Icon name="pencil" size={14} color="#007bff" /> */}
           </TouchableOpacity>
         </View>
@@ -78,7 +80,7 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.WL_White,
-    fontSize: rfSpacing.xxl,
+    fontSize: rfSpacing['4xl'],
     fontWeight: '600',
   },
   profileSection: {

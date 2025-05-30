@@ -40,7 +40,9 @@ export function DrawerContent(props) {
       <View {...props}>
         <View style={styles.container}>
           {/* Profile Section */}
-          <View style={styles.profileSection}>
+          <Pressable 
+          onPress={() => props.navigation.navigate('ProfileStackNavigator')}
+          style={styles.profileSection}>
             <Image
               source={{ uri: 'https://randomuser.me/api/portraits/men/1.jpg' }}
               style={styles.profileImage}
@@ -49,7 +51,7 @@ export function DrawerContent(props) {
 
             <Text style={styles.name}>Wade Warren</Text>
             <Text style={styles.email}>willie.jennings@example.com</Text>
-          </View>
+          </Pressable>
 
           {/* Menu Items */}
           <TouchableOpacity style={styles.item}

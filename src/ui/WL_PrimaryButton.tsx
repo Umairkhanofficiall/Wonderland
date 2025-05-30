@@ -3,10 +3,12 @@ import { Text, Pressable, StyleSheet } from 'react-native';
 
 import colors from '../theme/colors';
 import rfSpacing from '../theme/rfSpacing';
+import EmailIcon from '../assets/_Login/EmailIcon';
 
 const WL_PrimaryButton = ({ Title, PressFun }: any) => {
   return (
     <Pressable onPress={PressFun} style={styles.buttonBgStyle}>
+    
       <Text style={styles.buttonTextStyle}>{Title}</Text>
     </Pressable>
   );
