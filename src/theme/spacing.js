@@ -1,0 +1,36 @@
+import {RFPercentage, RFValue} from 'react-native-responsive-fontsize';
+
+export default {
+  xxs: RFValue(2),
+  xs: RFValue(4),
+  ms: RFValue(6),
+  s: RFValue(8),
+  m: RFValue(10),
+  l: RFValue(12),
+  xl: RFValue(14),
+  xxl: RFValue(16),
+
+  '3xl': RFValue(18),
+  '4xl': RFValue(20),
+  '4xxsl': RFValue(22),
+  '4xxm': RFValue(24),
+  '5xl': RFValue(30),
+  '6xl': RFValue(40),
+  '7xl': RFValue(50),
+  '7mxl': RFValue(60),
+  '8xl': RFValue(70),
+  '9xl': RFValue(80),
+  '10xl': RFValue(90),
+ 
+  '1H': RFValue(100),
+  '1.2H': RFValue(120),
+  '1.4H': RFValue(140),
+  '1.5H': RFValue(150),
+  '2H': RFValue(200),
+  '2.5H': RFValue(250),
+  '3H': RFValue(300),
+  '3.5H': RFValue(350),
+  '4H': RFValue(400),
+  '4.5H': RFValue(450),
+  '5H': RFValue(500),
+};

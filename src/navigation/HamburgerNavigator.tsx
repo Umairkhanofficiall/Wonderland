@@ -1,0 +1,31 @@
+import * as React from 'react';
+import {DrawerContent} from '../screens/App/DrawerContent';
+import {createDrawerNavigator} from '@react-navigation/drawer';
+import {View} from 'react-native';
+import { DashBoardMain } from '../screens/App/Dashboard';
+import { BottomTabNavigator } from './BottomTabNavigator';
+
+const Drawer = createDrawerNavigator();
+// const initialRouteName = () => {
+//   return (
+//     <View style={{flex: 1, backgroundColor: 'red'}}>
+//       {/* ... other components ... */}
+//     </View>
+//   );
+// };
+
+export const HamburgerNavigator = () => {
+  return (
+    <Drawer.Navigator
+  //    useLegacyImplementation
+      initialRouteName="BottomTabNavigator"
+      screenOptions={{
+        drawerStyle: {width: '90%'},
+        headerShown: false,
+        drawerType: 'slide',
+      }}
+      drawerContent={props => <DrawerContent {...props} />}>
+       <Drawer.Screen name="BottomTabNavigator" component={BottomTabNavigator} /> 
+    </Drawer.Navigator>
+  );
+};
