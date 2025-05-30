@@ -13,13 +13,14 @@ export default StyleSheet.create({
   f1: {
     flex: 1
   },
+  f1_JC_C: { flex: 1, justifyContent: 'center' },
   f1_MV_XXL_MH_L: {
     flex: 1,
     marginVertical: rfSpacing.xxl,
     marginHorizontal: rfSpacing.l,
   },
   F1_JC_C_AI_C: { flex: 1, justifyContent: "center", alignItems: "center" },
-
+  f1_AI_FE: { flex: 1, alignItems: 'flex-end' },
   F1nHalf: {
     flex: 1.5
   },
@@ -153,6 +154,33 @@ export default StyleSheet.create({
     gap: 5
   },
 
+  //WMS_List HEader
+  ListHeaderContainer: {
+    flexDirection: "row",
+    padding: rfSpacing.m,
+    marginHorizontal: rfSpacing['4xl'],
+    marginTop: rfSpacing['4xl'],
+    backgroundColor: colors.WL_White,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 5,
+
+  },
+  ListHeaderTxtL: {
+    fontWeight: '600',
+    fontSize: rfSpacing.xxl,
+    color: colors.WL_DescLightGray,
+  },
+  ListHeaderTxtR: {
+    fontSize: rfSpacing.l,
+    fontWeight: '600',
+    borderRadius: rfSpacing.xxl,
+    backgroundColor: '#DBEDFF',
+    color: colors.WL_Primary,
+    padding: rfSpacing.l,
+  },
 
 
   //Profile  WL

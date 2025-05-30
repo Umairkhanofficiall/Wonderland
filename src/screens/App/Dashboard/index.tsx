@@ -12,6 +12,8 @@ import rfSpacing from '../../../theme/rfSpacing';
 import BoxIcon from '../../../assets/_Header/BoxIcon';
 import WL_DashBoardFig1 from '../../../ui/WL_DashBoardFig1';
 import styles from '../../Auth/styles';
+import Pay_Heading from '../../../ui/Pay_Heading';
+import WL_ListHeader from '../../../ui/WL_ListHeader';
 export const DashBoardMain = ({ navigation }: any) => {
   const { UserAuthentic, setUserAuthentic, Data }: any = useContext(EcomContext);
   console.log(Data, "--->>");
@@ -53,6 +55,8 @@ export const DashBoardMain = ({ navigation }: any) => {
         />
 
       </View>
+
+      <WL_ListHeader title={'Low Stock Alerts'} pressFun={()=>Alert.alert('get list')}/>
 
 
 
