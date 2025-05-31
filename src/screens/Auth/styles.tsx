@@ -21,6 +21,7 @@ export default StyleSheet.create({
   },
   F1_JC_C_AI_C: { flex: 1, justifyContent: "center", alignItems: "center" },
   f1_AI_FE: { flex: 1, alignItems: 'flex-end' },
+    f1_AI_C: { flex: 1, alignItems: 'center' },
   F1nHalf: {
     flex: 1.5
   },
@@ -157,6 +158,7 @@ export default StyleSheet.create({
   //WMS_List HEader
   ListHeaderContainer: {
     flexDirection: "row",
+    borderRadius:rfSpacing.s,
     padding: rfSpacing.m,
     marginHorizontal: rfSpacing['4xl'],
     marginTop: rfSpacing['4xl'],
@@ -170,7 +172,7 @@ export default StyleSheet.create({
   },
   ListHeaderTxtL: {
     fontWeight: '600',
-    fontSize: rfSpacing.xxl,
+    fontSize: rfSpacing.xl,
     color: colors.WL_DescLightGray,
   },
   ListHeaderTxtR: {
@@ -179,7 +181,7 @@ export default StyleSheet.create({
     borderRadius: rfSpacing.xxl,
     backgroundColor: '#DBEDFF',
     color: colors.WL_Primary,
-    padding: rfSpacing.l,
+    padding: rfSpacing.s,
   },
 
 
@@ -312,7 +314,7 @@ export default StyleSheet.create({
   },
   f1_AI_C_JC_C: {
     flex: 1,
-    alignItems: "center",
+    alignItems: 'flex-end',
     justifyContent: "center"
   },
   f2_AI_C_JC_C: {

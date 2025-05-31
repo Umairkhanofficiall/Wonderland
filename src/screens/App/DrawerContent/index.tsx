@@ -61,7 +61,7 @@ export function DrawerContent(props) {
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.item}
-            onPress={() => props.navigation.navigate('Report')}>
+            onPress={() => props.navigation.navigate('WMSDashBoardMain')}>
             <WMSDashBoardIcon />
             <Text style={styles.label}>WMS Dashboard</Text>
           </TouchableOpacity>

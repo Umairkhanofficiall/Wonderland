@@ -10,7 +10,7 @@ const WL_ListHeader = ({ title, pressFun }: any) => {
       </View>
       <Pressable
         onPress={()=>pressFun()}
-        style={styles.f1_AI_FE}>
+        style={styles.f1_AI_C_JC_C}>
         <Text style={styles.ListHeaderTxtR}>view all</Text>
       </Pressable>
     </View>
