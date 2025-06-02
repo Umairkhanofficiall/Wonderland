@@ -8,7 +8,6 @@ import ThemeIcon from '../assets/_Header/ThemeIcon';
 const WL_Header = ({ heading, MenuPress, NotificationPress, ThemePress }: any) => {
     return (
         <View style={styles.HeaderDiv}>
-
             <View style={styles.FD_R}>
                 <Pressable
                     style={styles.fhalf}

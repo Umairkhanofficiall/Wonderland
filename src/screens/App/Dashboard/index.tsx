@@ -21,6 +21,8 @@ import WL_PrimaryButton from '../../../ui/WL_PrimaryButton';
 import WL_PrimaryButtonHollow from '../../../ui/WL_PrimaryButtonHollow';
 import WL_DashBoardFig2 from '../../../ui/WL_DashBoardFig2';
 import ArrowRightIcon from '../../../assets/_DashBoard/ArrowRightIcon';
+import CompleteIcon from '../../../assets/_DashBoard/CompleteIcon';
+import PendingIcon from '../../../assets/_DashBoard/PendingIcon';
 export const DashBoardMain = ({ navigation }: any) => {
   const { UserAuthentic, setUserAuthentic, Data }: any = useContext(EcomContext);
   //console.log(Data, "--->>");
@@ -178,13 +180,13 @@ export const DashBoardMain = ({ navigation }: any) => {
         NotificationPress={() => Alert.alert('NotificationPress')}
         ThemePress={() => Alert.alert('ThemePress')}
       />
-      <View style={styles.FD_R_MH_4_MT_4_G_5}>
+      <View style={styles.FD_R_MH_4_MT_4_G_10}>
         <WL_DashBoardFig2
-          CircleIcon={BoxIcon}
+          CircleIcon={CompleteIcon}
           title={"Completed"} digit={200}
           bgColor={'#DFE7FF'} />
         <WL_DashBoardFig2
-          CircleIcon={ShipmentIcon}
+          CircleIcon={PendingIcon}
           title={"Pending"}
           digit={4}
           bgColor={'#E4F8E9'}

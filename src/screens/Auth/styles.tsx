@@ -21,7 +21,7 @@ export default StyleSheet.create({
   },
   F1_JC_C_AI_C: { flex: 1, justifyContent: "center", alignItems: "center" },
   f1_AI_FE: { flex: 1, alignItems: 'flex-end' },
-    f1_AI_C: { flex: 1, alignItems: 'center' },
+  f1_AI_C: { flex: 1, alignItems: 'center' },
   F1nHalf: {
     flex: 1.5
   },
@@ -48,6 +48,10 @@ export default StyleSheet.create({
 
   FD_R: {
     flexDirection: "row"
+  },
+    FD_R_M: {
+    flexDirection: "row",
+    marginVertical:rfSpacing.xxs
   },
   MH_m4xl: { marginHorizontal: -rfSpacing['4xl'] },
   ML_4: { paddingLeft: rfSpacing['4xl'] },
@@ -154,11 +158,41 @@ export default StyleSheet.create({
     marginTop: rfSpacing['4xl'],
     gap: 5
   },
+  FD_R_MH_4_MT_4_G_10: {
+    flexDirection: 'row',
+    marginHorizontal: rfSpacing['4xl'],
+    marginTop: rfSpacing['4xl'],
+    gap: 10
+  },
+
+  WHMListDiv: {
+    borderRadius: rfSpacing.s,
+    paddingLeft: rfSpacing.m,
+    marginHorizontal: rfSpacing['4xl'],
+    marginTop: rfSpacing.xl,
+    backgroundColor: colors.WL_White,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 5,
+  },
+  WHMListKeyText: {
+    fontSize: rfSpacing.l,
+    color: colors.WL_HeadingColor,
+    fontWeight: '600'
+  },
+
+  WHMListValueText: {
+    fontSize: rfSpacing.l,
+    color: colors.WL_DescLightGray,
+    fontWeight: '600'
+  },
 
   //WMS_List HEader
   ListHeaderContainer: {
     flexDirection: "row",
-    borderRadius:rfSpacing.s,
+    borderRadius: rfSpacing.s,
     padding: rfSpacing.m,
     marginHorizontal: rfSpacing['4xl'],
     marginTop: rfSpacing['4xl'],

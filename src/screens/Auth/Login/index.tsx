@@ -166,8 +166,8 @@ export const Login: React.FC<Props> = props => {
           }}>
             <Logo />
           </View>
-
         </View>
+
         <WL_RoleSelector selectedRole={selectedRole} setSelectedRole={setSelectedRole} />
 
         <View style={styles.AI_C_MT_XS}>
@@ -237,12 +237,13 @@ export const Login: React.FC<Props> = props => {
               <View
                 style={styles.F1_JC_E_MB_L}>
                 <WL_PrimaryButton
-                  Title="Sign in"
+                  Title="Sign in new prop"
                   //  PressFun={handleSubmit} TwoFA
                   //  PressFun={() => props.navigation.navigate('TwoFA')}
                   // PressFun={() => props.navigation.navigate('SignUp')}
                   PressFun={() => setUserAuthentic(true)}
                 />
+          
               </View>
             </>
           )}

@@ -11,7 +11,7 @@ const ScroolAuth = ({children}) => {
     <>
       <StatusBar
         barStyle={(barStyle = 'dark-content')}
-        backgroundColor={(statusBarColor = colors.white)}
+        backgroundColor={(statusBarColor = colors.WL_HeaderBG)}
       />
       <ScrollView
         style={{backgroundColor: colors.white,}}
