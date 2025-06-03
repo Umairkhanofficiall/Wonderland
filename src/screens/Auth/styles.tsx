@@ -49,9 +49,9 @@ export default StyleSheet.create({
   FD_R: {
     flexDirection: "row"
   },
-    FD_R_M: {
+  FD_R_M: {
     flexDirection: "row",
-    marginVertical:rfSpacing.xxs
+    marginVertical: rfSpacing.xxs
   },
   MH_m4xl: { marginHorizontal: -rfSpacing['4xl'] },
   ML_4: { paddingLeft: rfSpacing['4xl'] },
@@ -165,7 +165,52 @@ export default StyleSheet.create({
     gap: 10
   },
 
+  WHMListDivH: {
+    //   borderRadius: rfSpacing.s,
+    paddingLeft: rfSpacing.m,
+    marginHorizontal: rfSpacing['4xl'],
+    //  marginBottom: rfSpacing.xl,
+    paddingBottom: rfSpacing.xxl,
+    marginTop: rfSpacing.xl,
+    backgroundColor: colors.WL_White,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 5,
+  },
+  WHMListDivInAcH: {
+    borderRadius: rfSpacing.s,
+    paddingLeft: rfSpacing.m,
+    paddingBottom: rfSpacing.xxl,
+    //   marginBottom: rfSpacing.xl,
+    marginHorizontal: rfSpacing['4xl'],
+    marginTop: rfSpacing.xl,
+    backgroundColor: colors.WL_White,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 5,
+  },
   WHMListDiv: {
+    //   borderRadius: rfSpacing.s,
+    paddingLeft: rfSpacing.m,
+    marginHorizontal: rfSpacing['4xl'],
+    paddingBottom: rfSpacing.xxl,
+    marginBottom: rfSpacing.xl,
+    //  marginTop: rfSpacing.xl,
+    backgroundColor: colors.WL_White,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 5,
+  },
+
+
+
+  WHMListDivInAc: {
     borderRadius: rfSpacing.s,
     paddingLeft: rfSpacing.m,
     marginHorizontal: rfSpacing['4xl'],
@@ -362,12 +407,17 @@ export default StyleSheet.create({
 
   //Pay ModalFilter
   JC_FE_M_0: {
+
     justifyContent: 'flex-end',
     margin: 0
   },
   divModalFilter: {
+    marginTop:rfSpacing['4xl'],
+    height: windowheight / 1.1,
     backgroundColor: 'white',
-    paddingHorizontal: rfSpacing.xxl
+    paddingHorizontal: rfSpacing.xxl,
+    borderTopRightRadius: rfSpacing['4xl'],
+    borderTopLeftRadius: rfSpacing['4xl'],
   },
 
   //Pay_MenuItem

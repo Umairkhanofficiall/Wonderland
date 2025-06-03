@@ -1,0 +1,59 @@
+import React, { useState } from 'react';
+import { View, Text, TextInput, StyleSheet, TouchableOpacity } from 'react-native';
+import rfSpacing from '../theme/rfSpacing';
+import colors from '../theme/colors';
+
+const WL_InputSimple = ({ state, setState, placeholder, title, }: any) => {
+
+    return (
+        <View style={{ marginHorizontal: rfSpacing['4xl'], }}>
+            <Text style={styles.titleText}>{title}</Text>
+            <View style={styles.container}>
+                <TextInput
+                    style={styles.input}
+                    placeholder={placeholder}
+                    //    keyboardType={keyboardType}
+                    // editable={isEditAble}
+                    value={state}
+                    onChangeText={setState}
+                    placeholderTextColor="#888"
+                />
+
+            </View>
+        </View>
+    );
+};
+
+const styles = StyleSheet.create({
+    titleText: {
+        fontSize: rfSpacing.xl,
+        marginTop: rfSpacing.s,
+        color: colors.WL_HeadingColor,
+        fontWeight: 'bold'
+    },
+    container: {
+        flexDirection: 'row',
+        borderColor: colors.WL_BorderColor,
+        borderWidth: 1,
+        borderRadius: rfSpacing.m,
+        alignItems: 'center',
+        paddingHorizontal: rfSpacing.s,
+        marginVertical: rfSpacing.s,
+        backgroundColor: colors.WL_White,
+    },
+    leftIcon: {
+        marginRight: rfSpacing.s,
+    },
+    input: {
+        flex: 1,
+        //   paddingVertical: rfSpacing.m,
+        fontSize: rfSpacing.xl,
+        color: colors.WL_HeadingColor,
+        paddingLeft: rfSpacing['4xl'],
+    },
+    rightIcon: {
+        paddingHorizontal: rfSpacing.xxs,
+    },
+});
+
+export default WL_InputSimple;
