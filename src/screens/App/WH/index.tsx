@@ -15,6 +15,7 @@ import rfSpacing from '../../../theme/rfSpacing';
 import colors from '../../../theme/colors';
 import ArrowRightIcon from '../../../assets/_DashBoard/ArrowRightIcon';
 import WL_WHOPDiv from '../../../ui/WL_WHOPDiv';
+import styles from '../../Auth/styles';
 export const WHMain = ({ navigation }: any) => {
   const { UserAuthentic, setUserAuthentic, Data }: any = useContext(EcomContext);
   console.log(Data, "--->>");
@@ -37,12 +38,8 @@ export const WHMain = ({ navigation }: any) => {
         ThemePress={() => Alert.alert('ThemePress')}
       />
 
-      <View style={{ marginVertical: rfSpacing.l }}>
-        <Text style={{
-          fontSize: rfSpacing.l,
-          color: colors.WL_HeadingColor,
-          textAlign: "center",
-        }}>streamlined way to track and manage inventory.</Text>
+      <View style={styles.MV_L}>
+        <Text style={styles.WHMainText}>streamlined way to track and manage inventory.</Text>
       </View>
 
       <WL_WHOPDiv
@@ -69,9 +66,11 @@ export const WHMain = ({ navigation }: any) => {
       <WL_WHOPDiv
         Title={'Production'}
         Description={'Quality control for production line'}
-        PressFun={() => navigation.navigate('WH_Production')} />
+        PressFun={() => Alert.alert('Not required mentioned in Word File')}
+      //    PressFun={() => navigation.navigate('WH_Production')}
+      />
 
-      <View style={{ marginBottom: rfSpacing.xl, }}></View>
+      <View style={styles.MB_L}></View>
     </ScroolAuth>
   );
 };

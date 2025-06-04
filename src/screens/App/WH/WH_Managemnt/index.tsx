@@ -3,6 +3,7 @@ import {
     Image,
     View,
     Alert,
+    Linking,
     FlatList,
     Text,
     Pressable,
@@ -22,6 +23,10 @@ import WL_WHMRow from '../../../../ui/WL_WHMRow';
 import Accordion from 'react-native-collapsible/Accordion';
 import WL_ModalFilterWH from '../../../../ui/WL_ModalFilterWH';
 
+import QRCodeScanner from 'react-native-qrcode-scanner';
+import { RNCamera } from 'react-native-camera';
+
+
 export const WH_Management = ({ navigation }: any) => {
     const [activeSection, setactiveSection] = useState([]);
     const [isModalVisible, setModalVisible] = useState(false);
@@ -34,7 +39,6 @@ export const WH_Management = ({ navigation }: any) => {
 
     const updateSections = activeSections => {
         setactiveSection(activeSections);
-        // this.setState({activeSections});
     };
 
     const TodayTaskData = [
@@ -201,6 +205,7 @@ export const WH_Management = ({ navigation }: any) => {
             </View>
         );
     };
+
     return (
         <ScroolAuth>
             <WL_Header
@@ -209,24 +214,20 @@ export const WH_Management = ({ navigation }: any) => {
                 NotificationPress={() => Alert.alert('NotificationPress')}
                 ThemePress={() => Alert.alert('ThemePress')}
             />
+
             <WL_WHHeader
                 heading={'WH Items'}
                 backPress={() => navigation.goBack()}
             />
-            <View style={{
-                flexDirection: 'row',
-                marginHorizontal: rfSpacing['4xl'],
-                marginTop: rfSpacing.xxl,
-            }}>
+            <View style={styles.FD_R_MH_4_MT_4_G_5}>
                 <Pressable
-                    onPress={() => Alert.alert('scan library')}
-                    style={{ flex: 1 }}>
+                    onPress={() => navigation.navigate('QrScan')}
+                    style={styles.f1}>
                     <ScanIcon />
                 </Pressable>
                 <Pressable
                     onPress={() => toggleModal()}
-                    //   onPress={() => Alert.alert('Open Filter')}
-                    style={{ flex: 1, alignItems: 'flex-end' }}>
+                    style={styles.f1_AI_FE}>
                     <FilterIcon />
                 </Pressable>
             </View>
@@ -242,9 +243,12 @@ export const WH_Management = ({ navigation }: any) => {
             />
             <View style={styles.MT_L}></View>
 
+
+
             <WL_ModalFilterWH
                 toggleModal={toggleModal} isModalVisible={isModalVisible}
-                DateDisplay={DateDisplay}
+                DateDisplay={DateDisplay} setDateDisplay={setDateDisplay}
+
                 firstIn={item} setfirstIn={setsetItem}
                 titlefirstIn={'Item'} placeholderfirstIn={'Enter Item Code'}
 
@@ -268,9 +272,6 @@ export const WH_Management = ({ navigation }: any) => {
 
                 eightIn={item} seteightIn={setsetItem}
                 titleeightIn={'Plate NO.'} placeholdereightIn={'Plate Number'}
-
-
-                setDateDisplay={setDateDisplay}
             />
 
 

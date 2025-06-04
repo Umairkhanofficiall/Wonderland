@@ -5,7 +5,6 @@ import rfSpacing from '../theme/rfSpacing';
 import colors from '../theme/colors';
 
 const WL_IconInput = ({ LeftIcon, keyboardType, state, setState, isEditAble, placeholder }: any) => {
-    //  const [password, setPassword] = useState('');
 
     return (
         <View style={styles.container}>

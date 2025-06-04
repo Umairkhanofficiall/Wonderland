@@ -1,13 +1,7 @@
 import React from 'react';
-import { View, Dimensions } from 'react-native';
+import { View, Dimensions ,ScrollView} from 'react-native';
 
 import Modal from 'react-native-modal';
-import Pay_Heading from './Pay_Heading';
-import Pay_MediumTitle from './Pay_MediumTitle';
-import Pay_CheckBox from './Pay_CheckBox';
-import Pay_Description from './Pay_Description';
-import Pay_DatePicker from './Pay_DatePicker';
-import Pay_PrimaryButton from './Pay_PrimaryButton';
 import styles from '../screens/Auth/styles';
 import WL_PrimaryButton from './WL_PrimaryButton';
 import WL_PrimaryButtonHollow from './WL_PrimaryButtonHollow';
@@ -15,8 +9,6 @@ import ScroolAuth from './ScrollAuth';
 import WL_DatePicker from './WL_DatePicker';
 import WL_IconInput from './WL_IconInput';
 import WL_InputSimple from './WL_InputSimple';
-import { ScrollView } from 'react-native-gesture-handler';
-const windowheight = Dimensions.get('window').height;
 const WL_ModalFilterWH = ({ toggleModal, isModalVisible, setDateDisplay,
     firstIn, setfirstIn, titlefirstIn, placeholderfirstIn,
     secondIn, setsecondIn, titlesecondIn, placeholdersecondIn,
@@ -75,19 +67,15 @@ const WL_ModalFilterWH = ({ toggleModal, isModalVisible, setDateDisplay,
                     placeholder={placeholdereightIn} title={titleeightIn}
                 />
 
-
-
-
-
                 <View style={styles.MV_L} >
-                    <View style={{ flexDirection: 'row' }}>
-                        <View style={{ flex: 1 }}>
+                    <View style={styles.FD_R}>
+                        <View style={styles.f1}>
                             <WL_PrimaryButtonHollow
                                 Title="Cancel"
                                 PressFun={() => toggleModal()}
                             />
                         </View>
-                        <View style={{ flex: 1 }}>
+                        <View style={styles.f1}>
                             <WL_PrimaryButton
                                 Title="Search"
                                 PressFun={() => toggleModal()}

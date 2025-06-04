@@ -151,6 +151,13 @@ export default StyleSheet.create({
     gap: rfSpacing.l
   },
 
+
+  // WH
+  WHMainText: {
+    fontSize: rfSpacing.l,
+    color: colors.WL_HeadingColor,
+    textAlign: "center",
+  },
   // WMS DashBoard
   FD_R_MH_4_MT_4_G_5: {
     flexDirection: 'row',
@@ -232,6 +239,43 @@ export default StyleSheet.create({
     fontSize: rfSpacing.l,
     color: colors.WL_DescLightGray,
     fontWeight: '600'
+  },
+
+  ///WMS_List qr scan
+  centerText: {
+    flex: 1,
+    fontSize: rfSpacing.xl,
+    // textAlign:'center',
+
+    // padding: 32,
+    color: colors.WL_HeadingColor
+  },
+  textBold: {
+    fontWeight: '500',
+    color: '#000'
+  },
+  buttonText: {
+    fontSize: rfSpacing.xxl,
+    color: colors.WL_White,
+    backgroundColor: colors.WL_Red,
+    padding: rfSpacing.xxl,
+    //  paddingHorizontal:rfSpacing.xxl,
+    width: windowwidth / 1.5,
+    borderRadius: rfSpacing.xl,
+    textAlign: 'center',
+    fontWeight: 'bold'
+  },
+  buttonTouchable: {
+    paddingTop: rfSpacing['7xl'],
+    // padding: 16
+    //backgroundColor:'yellow',
+    // backgroundColor:colors.WL_Red,
+    // height:'auto',
+    // flex:1,
+    // paddingHorizontal:20,
+    alignItems: "flex-end",
+    justifyContent: 'flex-end'
+
   },
 
   //WMS_List HEader
@@ -412,7 +456,7 @@ export default StyleSheet.create({
     margin: 0
   },
   divModalFilter: {
-    marginTop:rfSpacing['4xl'],
+    marginTop: rfSpacing['4xl'],
     height: windowheight / 1.1,
     backgroundColor: 'white',
     paddingHorizontal: rfSpacing.xxl,

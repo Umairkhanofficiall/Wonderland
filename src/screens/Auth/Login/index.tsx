@@ -237,7 +237,7 @@ export const Login: React.FC<Props> = props => {
               <View
                 style={styles.F1_JC_E_MB_L}>
                 <WL_PrimaryButton
-                  Title="Sign in new prop"
+                  Title="Sign in"
                   //  PressFun={handleSubmit} TwoFA
                   //  PressFun={() => props.navigation.navigate('TwoFA')}
                   // PressFun={() => props.navigation.navigate('SignUp')}

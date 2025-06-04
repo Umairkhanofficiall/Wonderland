@@ -4,118 +4,187 @@ import {
     View,
     Alert,
     Text,
+    Pressable,
+    TouchableOpacity,
 } from 'react-native';
 import ScroolAuth from '../../../../ui/ScrollAuth';
 import { DrawerActions } from '@react-navigation/native';
 import styles from '../../../Auth/styles';
 import WL_Header from '../../../../ui/WL_Header';
-import WL_DashBoardFig2 from '../../../../ui/WL_DashBoardFig2';
-import CompleteIcon from '../../../../assets/_DashBoard/CompleteIcon';
-import PendingIcon from '../../../../assets/_DashBoard/PendingIcon';
-import WL_ListHeader from '../../../../ui/WL_ListHeader';
-import { FlatList } from 'react-native-gesture-handler';
-import WL_PrimaryButtonHollow from '../../../../ui/WL_PrimaryButtonHollow';
-import ArrowRightIcon from '../../../../assets/_DashBoard/ArrowRightIcon';
 import rfSpacing from '../../../../theme/rfSpacing';
 import colors from '../../../../theme/colors';
-import WL_DashBoardFig3 from '../../../../ui/WL_DashBoardFig3';
-import WL_DashBoardFilterBtns from '../../../../ui/WL_DashBoardFilterBtns';
-const TodayTaskData = [
-    {
-        id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
-        type: 'OutBound QC',
-        status: "Completed",
-        orderNo: 'Order Number 1',
-        vehicalNo: 'Vehical Number 1',
-        controller: 'Controller  1',
-        item: 'Item Number 1',
-    },
-    {
-        id: '3ac68afc-c605-48d3-a4f8-fbd91aa97f63',
-        type: 'OutBound QC',
-        status: "Completed",
-        orderNo: 'Order Number 2',
-        vehicalNo: 'Vehical Number 2',
-        controller: 'Controller  2',
-        item: 'Item Number 2',
-    },
-    {
-        id: '58694a0f-3da1-471f-bd96-145571e29d72',
-        type: 'OutBound QC',
-        status: "Completed",
-        orderNo: 'Order Number 3',
-        vehicalNo: 'Vehical Number 3',
-        controller: 'Controller  3',
-        item: 'Item Number 3',
-    },
-];
+import Accordion from 'react-native-collapsible/Accordion';
+import FilterIcon from '../../../../assets/_DashBoard/FilterIcon';
+import WL_WHHeader from '../../../../ui/WL_WHHeader';
+import WL_WHMRow from '../../../../ui/WL_WHMRow';
+import WL_WHMRowSingle from '../../../../ui/WL_WHMRowSingle';
+import WL_ModalFilterWH from '../../../../ui/WL_ModalFilterWH';
 
+export const WH_Logistics = ({ navigation }: any) => {
+    const [activeSection, setactiveSection] = useState([]);
+    const [isModalVisible, setModalVisible] = useState(false);
+    const [DateDisplay, setDateDisplay] = useState(new Date());
+    const toggleModal = () => {
+        setModalVisible(!isModalVisible);
+    };
 
+    const [item, setsetItem] = useState('');
 
-const renderItemOrders = ({ item }) => {
-    return (
-        <View style={{
-            //  flexDirection: "row",
-            borderRadius: rfSpacing.s,
-            paddingVertical: rfSpacing.m,
-            paddingLeft: rfSpacing.m,
-            marginHorizontal: rfSpacing['4xl'],
-            marginTop: rfSpacing.xl,
-            backgroundColor: colors.WL_White,
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 3 },
-            shadowOpacity: 0.1,
-            shadowRadius: 5,
-            elevation: 5,
-        }}>
-            <View style={{ flexDirection: 'row' }}>
-                <View style={{ flex: 1 }}>
-                    <Text style={{
-                        fontSize: rfSpacing.xxl,
-                        color: colors.WL_HeadingColor,
-                        fontWeight: 'bold'
-                    }}>Type: {item.type}</Text>
-                </View>
-                <View style={{ flex: 1, alignItems: 'flex-end' }}>
-                    <Text style={{
-                        fontSize: rfSpacing.l,
-                        color: colors.WL_HeadingColor,
-                        //  paddingVertical: rfSpacing.l,
-                        fontWeight: 'bold'
-                    }}>Status: {item.status}</Text>
-                </View>
+    const updateSections = activeSections => {
+        setactiveSection(activeSections);
+    };
 
-            </View>
-            <View style={{ flexDirection: "row" }}>
-                <View style={{ flex: 6, }}>
-                    <View>
+    const TodayTaskData = [
+        {
+            id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+            itemName: 'BlueBerry 1',
+            status: 'Completed',
+            number: "#1",
+
+            type: 'Inbound',
+            orderNo: 'orderNo 1',
+            vehicalNo: 'vehicalNo 1',
+            destination: 'destination 1',
+            pallets: 'pallets 1',
+            transportCompany: 'transportCompany 1',
+            modeOfTransport: 'modeOfTransport 1',
+            bussinesPartner: 'bussinesPartner 1',
+            Employee: 'Employee 1',
+        },
+        {
+            id: '3ac68afc-c605-48d3-a4f8-fbd91aa97f63',
+            itemName: 'BlueBerry 2',
+            status: 'Completed',
+            number: "#1",
+
+            type: 'Inbound',
+            orderNo: 'orderNo 2',
+            vehicalNo: 'vehicalNo 2',
+            destination: 'destination 2',
+
+            pallets: 'pallets 2',
+            transportCompany: 'transportCompany 2',
+            modeOfTransport: 'modeOfTransport 2',
+            bussinesPartner: 'bussinesPartner 2',
+            Employee: 'Employee 2',
+        },
+        {
+            id: '58694a0f-3da1-471f-bd96-145571e29d72',
+            itemName: 'BlueBerry 3',
+            status: 'Completed',
+            number: "#1",
+
+            type: 'Inbound',
+            orderNo: 'orderNo 3',
+            vehicalNo: 'vehicalNo 3',
+            destination: 'destination 3',
+
+            pallets: 'pallets 3',
+            transportCompany: 'transportCompany 3',
+            modeOfTransport: 'modeOfTransport 3',
+            bussinesPartner: 'bussinesPartner 3',
+            Employee: 'Employee 3',
+        },
+    ];
+
+    const renderHeader = (section, _, isActive) => {
+        return (
+            <View
+                style={[isActive ? styles.WHMListDivH : styles.WHMListDivInAcH]}>
+                <View style={styles.FD_R}>
+                    <View style={styles.F1_FD_R}>
                         <Text style={{
-                            fontSize: rfSpacing.xl,
+                            fontSize: rfSpacing['4xl'],
                             color: colors.WL_Primary,
-                            paddingVertical: rfSpacing.l,
+                            padding: rfSpacing.s,
+                            backgroundColor: '#DFE7FF',
                             fontWeight: 'bold'
-                        }}>Order No: {item.type}</Text>
+                        }}>{section?.number}</Text>
                     </View>
-                    <View style={{ flex: 1 }}>
-                        <View style={{ flex: 2 }}>
+                    <View style={{ flex: 3, paddingTop: rfSpacing.m, }}>
+                        <Text style={{
+                            fontSize: rfSpacing.xxl,
+                            color: colors.WL_HeadingColor,
+                            fontWeight: 'bold'
+                        }}>Item: {section?.itemName}</Text>
+                    </View>
+                    <View style={styles.F2_FD_R}>
+                        <View style={{}}>
                             <Text style={{
-                                fontSize: rfSpacing.l,
-                                color: colors.WL_DescLightGray,
+                                fontSize: rfSpacing.m,
+                                color: colors.WL_HeadingColor,
                                 fontWeight: 'bold'
-                            }}>Batch: {item.Batch} Storage: {item.storageNumber}</Text>
+                            }}>Status: </Text>
                         </View>
+                        <View style={{}}>
+                            <Text style={{
+                                fontSize: rfSpacing.m,
+                                color: colors.WL_HeadingColor,
+                                padding: rfSpacing.m,
+                                backgroundColor: '#B9FFBB',
+                                fontWeight: 'bold'
+                            }}>{section?.status}</Text>
+                        </View>
+
                     </View>
                 </View>
-                <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-                    <ArrowRightIcon />
-                </View>
+                <View style={{ marginTop: rfSpacing.l }}></View>
+
+                <WL_WHMRow
+                    keyL={'Type :'}
+                    keyR={'Order No :'}
+                    valueL={section.type}
+                    valueR={section.orderNo}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Vehical No :'}
+                    //   keyR={'Destination :'}
+                    valueL={section.vehicalNo}
+                // valueR={section.destination}
+                />
+                <WL_WHMRowSingle
+                    keyR={'Vehical No :'}
+                    //   keyR={'Destination :'}
+                    valueR={section.vehicalNo}
+                // valueR={section.destination}
+                />
             </View>
+        );
+    };
+    const renderContent = (section, _, isActive) => {
+        return (
+            <View
+                style={[isActive ? styles.WHMListDiv : styles.WHMListDivInAc]}>
+                <WL_WHMRowSingle
+                    keyL={'Pallets :'}
+                    valueL={section.pallets}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Transport Company :'}
+                    valueL={section.transportCompany}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Mode Of Transport :'}
+                    valueL={section.modeOfTransport}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Supplier :'}
+                    valueL={section.supplier}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Bussines Partner :'}
+                    valueL={section.bussinesPartner}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Employee :'}
+                    valueL={section.Employee}
+                />
 
-        </View>
-    );
-};
 
-export const WH_Logistics= ({ navigation }: any) => {
+            </View>
+        );
+    };
+
     return (
         <ScroolAuth>
             <WL_Header
@@ -124,15 +193,66 @@ export const WH_Logistics= ({ navigation }: any) => {
                 NotificationPress={() => Alert.alert('NotificationPress')}
                 ThemePress={() => Alert.alert('ThemePress')}
             />
-            {/* <FlatList
-        data={TodayTaskData}
-        keyExtractor={item => item.id}
-        renderItem={renderItemOrders}
-      /> */}
+            <WL_WHHeader
+                heading={'Search Results'}
+                backPress={() => navigation.goBack()}
+            />
+            <View style={{
+                flexDirection: 'row',
+                marginHorizontal: rfSpacing['4xl'],
+                marginTop: rfSpacing.xxl,
+            }}>
+                <View
+                    style={{ flex: 1 }}>
+                    <Text style={{ fontSize: rfSpacing.xl, color: colors.WL_Primary }}>09 Records</Text>
+                </View>
+                <Pressable
+                    onPress={() => toggleModal()}
+                    //   onPress={() => Alert.alert('Open Filter')}
+                    style={{ flex: 1, alignItems: 'flex-end' }}>
+                    <FilterIcon />
+                </Pressable>
+            </View>
 
+            <Accordion
+                activeSections={activeSection}
+                sections={TodayTaskData}
+                renderHeader={renderHeader}
+                renderContent={renderContent}
+                onChange={updateSections}
+                duration={400}
+                touchableComponent={TouchableOpacity}
+            />
+            <View style={styles.MT_L}></View>
 
+            <WL_ModalFilterWH
+                toggleModal={toggleModal} isModalVisible={isModalVisible}
+                DateDisplay={DateDisplay} setDateDisplay={setDateDisplay}
 
+                firstIn={item} setfirstIn={setsetItem}
+                titlefirstIn={'Item'} placeholderfirstIn={'Enter Item Code'}
 
+                secondIn={item} setsecondIn={setsetItem}
+                titlesecondIn={'Business Partner'} placeholdersecondIn={'Partner name'}
+
+                thirdIn={item} setthirdIn={setsetItem}
+                titlethirdIn={'Location'} placeholderthirdIn={'WareHouse Locaion'}
+
+                fourthIn={item} setfourthIn={setsetItem}
+                titlefourthIn={'Vehical'} placeholderfourthIn={'Vehical Type'}
+
+                fifthIn={item} setfifthIn={setsetItem}
+                titlefifthIn={'Vessel NO.'} placeholderfifthIn={'Vessel Number'}
+
+                sixIn={item} setsixIn={setsetItem}
+                titlesixIn={'Container NO.'} placeholdersixIn={'Container Number'}
+
+                sevenIn={item} setsevenIn={setsetItem}
+                titlesevenIn={'Controller'} placeholdersevenIn={'Enter Controller'}
+
+                eightIn={item} seteightIn={setsetItem}
+                titleeightIn={'Plate NO.'} placeholdereightIn={'Plate Number'}
+            />
 
         </ScroolAuth>
     );
