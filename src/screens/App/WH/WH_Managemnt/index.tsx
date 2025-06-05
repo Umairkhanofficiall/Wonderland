@@ -122,23 +122,13 @@ export const WH_Management = ({ navigation }: any) => {
                 style={[isActive ? styles.WHMListDivH : styles.WHMListDivInAcH]}>
                 <View style={styles.FD_R}>
                     <View style={{ flex: 5, paddingTop: rfSpacing.m, }}>
-                        <Text style={{
-                            fontSize: rfSpacing.xxl,
-                            color: colors.WL_HeadingColor,
-                            fontWeight: 'bold'
-                        }}>Item: {section?.itemName}</Text>
+                        <Text style={styles.WHMnHeadertxt}>Item: {section?.itemName}</Text>
                     </View>
                     <View style={styles.F1_FD_R}>
-                        <Text style={{
-                            fontSize: rfSpacing['4xl'],
-                            color: colors.WL_Primary,
-                            padding: rfSpacing.m,
-                            backgroundColor: '#DFE7FF',
-                            fontWeight: 'bold'
-                        }}>{section?.number}</Text>
+                        <Text style={styles.WHMnHeaderNumberTxt}>{section?.number}</Text>
                     </View>
                 </View>
-                <View style={{ marginTop: rfSpacing.l }}></View>
+                <View style={styles.MT_L}></View>
 
                 <WL_WHMRow
                     keyL={'ItemCode :'}

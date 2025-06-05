@@ -93,42 +93,22 @@ export const WH_Inbound = ({ navigation }: any) => {
                 style={[isActive ? styles.WHMListDivH : styles.WHMListDivInAcH]}>
                 <View style={styles.FD_R}>
                     <View style={styles.F1_FD_R}>
-                        <Text style={{
-                            fontSize: rfSpacing['4xl'],
-                            color: colors.WL_Primary,
-                            padding: rfSpacing.s,
-                            backgroundColor: '#DFE7FF',
-                            fontWeight: 'bold'
-                        }}>{section?.number}</Text>
+                        <Text style={styles.WHMnHeaderNumberTxt}>{section?.number}</Text>
                     </View>
-                    <View style={{ flex: 3, paddingTop: rfSpacing.m, }}>
-                        <Text style={{
-                            fontSize: rfSpacing.xxl,
-                            color: colors.WL_HeadingColor,
-                            fontWeight: 'bold'
-                        }}>Item: {section?.itemName}</Text>
+                    <View style={styles.F3_PT_M}>
+                        <Text style={styles.FS_XXL_C_H_FW_B}>Item: {section?.itemName}</Text>
                     </View>
                     <View style={styles.F2_FD_R}>
-                        <View style={{}}>
-                            <Text style={{
-                                fontSize: rfSpacing.m,
-                                color: colors.WL_HeadingColor,
-                                fontWeight: 'bold'
-                            }}>Status: </Text>
+                        <View>
+                            <Text style={styles.FS_M_C_H_FW_B}>Status: </Text>
                         </View>
-                        <View style={{}}>
-                            <Text style={{
-                                fontSize: rfSpacing.m,
-                                color: colors.WL_HeadingColor,
-                                padding: rfSpacing.m,
-                                backgroundColor: '#B9FFBB',
-                                fontWeight: 'bold'
-                            }}>{section?.status}</Text>
+                        <View>
+                            <Text style={styles.statusGreenTxt}>{section?.status}</Text>
                         </View>
 
                     </View>
                 </View>
-                <View style={{ marginTop: rfSpacing.l }}></View>
+                <View style={styles.MT_L}></View>
 
                 <WL_WHMRow
                     keyL={'Type :'}
@@ -143,9 +123,9 @@ export const WH_Inbound = ({ navigation }: any) => {
                 // valueR={section.destination}
                 />
                 <WL_WHMRowSingle
-                    keyR={'Vehical No :'}
+                    keyL={'Destination:'}
                     //   keyR={'Destination :'}
-                    valueR={section.vehicalNo}
+                    valueL={section.destination}
                 // valueR={section.destination}
                 />
             </View>
@@ -167,10 +147,7 @@ export const WH_Inbound = ({ navigation }: any) => {
                     keyL={'Mode Of Transport :'}
                     valueL={section.modeOfTransport}
                 />
-                <WL_WHMRowSingle
-                    keyL={'Supplier :'}
-                    valueL={section.supplier}
-                />
+
                 <WL_WHMRowSingle
                     keyL={'Bussines Partner :'}
                     valueL={section.bussinesPartner}
@@ -192,24 +169,16 @@ export const WH_Inbound = ({ navigation }: any) => {
                 NotificationPress={() => Alert.alert('NotificationPress')}
                 ThemePress={() => Alert.alert('ThemePress')}
             />
-
-            <WL_WHHeader
-                heading={'Purchase Orders'}
-                backPress={() => navigation.goBack()}
-            />
-            <View style={{
-                flexDirection: 'row',
-                marginHorizontal: rfSpacing['4xl'],
-                marginTop: rfSpacing.xxl,
-            }}>
+            <WL_WHHeader heading={'Purchase Orders'} backPress={() => navigation.goBack()} />
+            <View style={styles.FD_R_MH_4_MT_4}>
                 <View
-                    style={{ flex: 1 }}>
-                    <Text style={{ fontSize: rfSpacing.xl, color: colors.WL_Primary }}>09 Records</Text>
+                    style={styles.f1}>
+                    <Text style={styles.FS_XL_C_P}>09 Records</Text>
                 </View>
                 <Pressable
                     onPress={() => toggleModal()}
                     //   onPress={() => Alert.alert('Open Filter')}
-                    style={{ flex: 1, alignItems: 'flex-end' }}>
+                    style={styles.f1_AI_FE}>
                     <FilterIcon />
                 </Pressable>
             </View>

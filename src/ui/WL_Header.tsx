@@ -5,6 +5,7 @@ import styles from '../screens/Auth/styles';
 import MenuIcon from '../assets/_Header/MenuIcon';
 import NotificationIcon from '../assets/_Header/NotificationIcon';
 import ThemeIcon from '../assets/_Header/ThemeIcon';
+import rfSpacing from '../theme/rfSpacing';
 const WL_Header = ({ heading, MenuPress, NotificationPress, ThemePress }: any) => {
     return (
         <View style={styles.HeaderDiv}>
@@ -17,19 +18,19 @@ const WL_Header = ({ heading, MenuPress, NotificationPress, ThemePress }: any) =
                 </Pressable>
 
 
-                <View style={{ flex: 3, alignItems: "center", justifyContent: 'flex-end' }}>
+                <View style={styles.WLHeaderCenterDiv}>
                     <Pay_Heading Title={heading} />
                 </View>
                 <View
                     style={styles.F1_FD_R} >
                     <Pressable
                         onPress={() => NotificationPress()}
-                        style={{ flex: 1, alignItems: 'flex-end', }}>
+                        style={styles.f1_AI_FE}>
                         <NotificationIcon />
                     </Pressable>
                     <Pressable
                         onPress={() => ThemePress()}
-                        style={{ flex: 1, alignItems: 'flex-end', }}>
+                        style={styles.f1_AI_FE}>
                         <ThemeIcon />
                     </Pressable>
 

@@ -9,29 +9,25 @@ import colors from '../theme/colors';
 import InventoryHeaderIcon from '../assets/_DashBoard/InventoryHeaderIcon';
 import BackHeaderIcon from '../assets/_DashBoard/BackHeaderIcon';
 import rfSpacing from '../theme/rfSpacing';
-const WL_WHHeader = ({ heading,backPress}: any) => {
+const WL_WHHeader = ({ heading, backPress }: any) => {
     return (
-      <View style={{
-                flexDirection: 'row',
-                backgroundColor: colors.WL_Primary,
-                paddingVertical: rfSpacing.l
-            }}>
-                <View style={{ flex: 1.5, alignItems: "flex-end" }}>
-                    <InventoryHeaderIcon />
-                </View>
-                <View style={{ flex: 8, marginLeft: rfSpacing.m }}>
-                    <Text style={{
-                        fontSize: rfSpacing.xxl,
-                        color: colors.WL_White,
-
-                    }}>{heading}</Text>
-                </View>
-                <Pressable
-                onPress={()=>backPress()}
-                style={{ flex: 1.5, }}>
-                    <BackHeaderIcon />
-                </Pressable>
+        <View style={{
+            flexDirection: 'row',
+            backgroundColor: colors.WL_Primary,
+            paddingVertical: rfSpacing.l
+        }}>
+            <View style={styles.f1nHalf_AI_FE}>
+                <InventoryHeaderIcon />
             </View>
+            <View style={styles.F8_ML_M}>
+                <Text style={styles.FS_XXL_C_W_FW_6}>{heading}</Text>
+            </View>
+            <Pressable
+                onPress={() => backPress()}
+                style={styles.F1nHalf}>
+                <BackHeaderIcon />
+            </Pressable>
+        </View>
     );
 };
 

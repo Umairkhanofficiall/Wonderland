@@ -25,6 +25,7 @@ export default StyleSheet.create({
   F1nHalf: {
     flex: 1.5
   },
+  f1nHalf_AI_FE: { flex: 1.5, alignItems: "flex-end" },
   f2: {
     flex: 2
   },
@@ -33,6 +34,7 @@ export default StyleSheet.create({
   },
   F3_JC_C:
     { flex: 3, justifyContent: "center" },
+  F3_PT_M: { flex: 3, paddingTop: rfSpacing.m, },
   f4: {
     flex: 4
   },
@@ -53,11 +55,17 @@ export default StyleSheet.create({
     flexDirection: "row",
     marginVertical: rfSpacing.xxs
   },
+  F8_ML_M: { flex: 8, marginLeft: rfSpacing.m },
   MH_m4xl: { marginHorizontal: -rfSpacing['4xl'] },
   ML_4: { paddingLeft: rfSpacing['4xl'] },
   AI_C_MV_XXL: {
     alignItems: 'center',
     marginVertical: rfSpacing.xxl,
+  },
+  FS_XXL_C_W_FW_6: {
+    fontSize: rfSpacing.xxl,
+    color: colors.WL_White,
+    fontWeight:'600'
   },
   AI_C: {
     alignItems: 'center',
@@ -158,12 +166,31 @@ export default StyleSheet.create({
     color: colors.WL_HeadingColor,
     textAlign: "center",
   },
+  // WH Managemnt
+  WHMnHeadertxt: {
+    fontSize: rfSpacing.xxl,
+    color: colors.WL_HeadingColor,
+    fontWeight: 'bold'
+  },
+  WHMnHeaderNumberTxt: {
+    fontSize: rfSpacing['4xl'],
+    color: colors.WL_Primary,
+    padding: rfSpacing.m,
+    backgroundColor: '#DFE7FF',
+    fontWeight: 'bold'
+  },
   // WMS DashBoard
   FD_R_MH_4_MT_4_G_5: {
     flexDirection: 'row',
     marginHorizontal: rfSpacing['4xl'],
     marginTop: rfSpacing['4xl'],
     gap: 5
+  },
+  FD_R_MH_4_MT_4: {
+    flexDirection: 'row',
+    marginHorizontal: rfSpacing['4xl'],
+    marginTop: rfSpacing['4xl'],
+
   },
   FD_R_MH_4_MT_4_G_10: {
     flexDirection: 'row',
@@ -234,7 +261,24 @@ export default StyleSheet.create({
     color: colors.WL_HeadingColor,
     fontWeight: '600'
   },
-
+  FS_XXL_C_H_FW_B: {
+    fontSize: rfSpacing.xxl,
+    color: colors.WL_HeadingColor,
+    fontWeight: 'bold'
+  },
+  FS_M_C_H_FW_B: {
+    fontSize: rfSpacing.m,
+    color: colors.WL_HeadingColor,
+    fontWeight: 'bold'
+  },
+  FS_XL_C_P: { fontSize: rfSpacing.xl, color: colors.WL_Primary },
+  statusGreenTxt: {
+    fontSize: rfSpacing.m,
+    color: colors.WL_HeadingColor,
+    padding: rfSpacing.m,
+    backgroundColor: '#B9FFBB',
+    fontWeight: 'bold'
+  },
   WHMListValueText: {
     fontSize: rfSpacing.l,
     color: colors.WL_DescLightGray,
@@ -306,7 +350,13 @@ export default StyleSheet.create({
     color: colors.WL_Primary,
     padding: rfSpacing.s,
   },
-
+  //Header WL
+  WLHeaderCenterDiv: {
+    flex: 3,
+    alignItems: "center",
+    justifyContent: 'flex-end',
+    marginLeft: rfSpacing.xxl
+  },
 
   //Profile  WL
   inputTitle: {

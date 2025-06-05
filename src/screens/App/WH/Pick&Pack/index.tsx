@@ -92,62 +92,40 @@ export const WH_PickPack = ({ navigation }: any) => {
             <View
                 style={[isActive ? styles.WHMListDivH : styles.WHMListDivInAcH]}>
                 <View style={styles.FD_R}>
-                    <View style={styles.F1_FD_R}>
-                        <Text style={{
-                            fontSize: rfSpacing['4xl'],
-                            color: colors.WL_Primary,
-                            padding: rfSpacing.s,
-                            backgroundColor: '#DFE7FF',
-                            fontWeight: 'bold'
-                        }}>{section?.number}</Text>
+                    <Text style={styles.WHMnHeaderNumberTxt}>{section?.number}</Text>
+                    <View style={{ paddingTop: rfSpacing.m, marginLeft: rfSpacing.l }}>
+                        <Text style={styles.FS_XXL_C_H_FW_B}>Sale Order: {section?.itemName}</Text>
                     </View>
-                    <View style={{ flex: 3, paddingTop: rfSpacing.m, }}>
-                        <Text style={{
-                            fontSize: rfSpacing.xxl,
-                            color: colors.WL_HeadingColor,
-                            fontWeight: 'bold'
-                        }}>Item: {section?.itemName}</Text>
-                    </View>
-                    <View style={styles.F2_FD_R}>
-                        <View style={{}}>
-                            <Text style={{
-                                fontSize: rfSpacing.m,
-                                color: colors.WL_HeadingColor,
-                                fontWeight: 'bold'
-                            }}>Status: </Text>
-                        </View>
-                        <View style={{}}>
-                            <Text style={{
-                                fontSize: rfSpacing.m,
-                                color: colors.WL_HeadingColor,
-                                padding: rfSpacing.m,
-                                backgroundColor: '#B9FFBB',
-                                fontWeight: 'bold'
-                            }}>{section?.status}</Text>
-                        </View>
 
+                </View>
+                <View style={styles.MT_L}></View>
+                <View style={styles.F2_FD_R}>
+                    <View style={styles.f2}>
+                        <WL_WHMRowSingle
+                            keyL={'Bussines partner :'}
+                            valueL={'Star'}
+                        />
+                    </View>
+                    <View style={[styles.F1_FD_R, styles.AI_C]}>
+                        <View>
+                            <Text style={styles.FS_M_C_H_FW_B}>Status: </Text>
+                        </View>
+                        <View>
+                            <Text style={styles.statusGreenTxt}>{section?.status}</Text>
+                        </View>
                     </View>
                 </View>
-                <View style={{ marginTop: rfSpacing.l }}></View>
-
                 <WL_WHMRow
-                    keyL={'Type :'}
-                    keyR={'Order No :'}
+                    keyL={'Departure Day :'}
+                    keyR={'Bin Location :'}
                     valueL={section.type}
                     valueR={section.orderNo}
                 />
                 <WL_WHMRowSingle
-                    keyL={'Vehical No :'}
-                    //   keyR={'Destination :'}
-                    valueL={section.vehicalNo}
-                // valueR={section.destination}
+                    keyL={'Delivery Day:'}
+                    valueL={'Star'}
                 />
-                <WL_WHMRowSingle
-                    keyR={'Vehical No :'}
-                    //   keyR={'Destination :'}
-                    valueR={section.vehicalNo}
-                // valueR={section.destination}
-                />
+
             </View>
         );
     };
@@ -155,30 +133,29 @@ export const WH_PickPack = ({ navigation }: any) => {
         return (
             <View
                 style={[isActive ? styles.WHMListDiv : styles.WHMListDivInAc]}>
-                <WL_WHMRowSingle
-                    keyL={'Pallets :'}
-                    valueL={section.pallets}
+                <WL_WHMRow
+                    keyL={'Item :'}
+                    keyR={'Quantity :'}
+                    valueL={section.itemName}
+                    valueR={'10'}
+                />
+                <WL_WHMRow
+                    keyL={'Picker Time :'}
+                    keyR={'Allocated :'}
+                    valueL={'10-20'}
+                    valueR={'10'}
+                />
+                <WL_WHMRow
+                    keyL={'Picking Finished :'}
+                    keyR={'Packaging :'}
+                    valueL={'10-20'}
+                    valueR={'10'}
                 />
                 <WL_WHMRowSingle
                     keyL={'Transport Company :'}
-                    valueL={section.transportCompany}
+                    valueL={'company'}
                 />
-                <WL_WHMRowSingle
-                    keyL={'Mode Of Transport :'}
-                    valueL={section.modeOfTransport}
-                />
-                <WL_WHMRowSingle
-                    keyL={'Supplier :'}
-                    valueL={section.supplier}
-                />
-                <WL_WHMRowSingle
-                    keyL={'Bussines Partner :'}
-                    valueL={section.bussinesPartner}
-                />
-                <WL_WHMRowSingle
-                    keyL={'Employee :'}
-                    valueL={section.Employee}
-                />
+
 
 
             </View>
@@ -197,19 +174,14 @@ export const WH_PickPack = ({ navigation }: any) => {
                 heading={'Sales Orders'}
                 backPress={() => navigation.goBack()}
             />
-            <View style={{
-                flexDirection: 'row',
-                marginHorizontal: rfSpacing['4xl'],
-                marginTop: rfSpacing.xxl,
-            }}>
-                <View
-                    style={{ flex: 1 }}>
-                    <Text style={{ fontSize: rfSpacing.xl, color: colors.WL_Primary }}>09 Records</Text>
+            <View style={styles.FD_R_MH_4_MT_4}>
+                <View style={styles.f1}>
+                    <Text style={styles.FS_XL_C_P}>09 Records</Text>
                 </View>
                 <Pressable
                     onPress={() => toggleModal()}
                     //   onPress={() => Alert.alert('Open Filter')}
-                    style={{ flex: 1, alignItems: 'flex-end' }}>
+                    style={styles.f1_AI_FE}>
                     <FilterIcon />
                 </Pressable>
             </View>

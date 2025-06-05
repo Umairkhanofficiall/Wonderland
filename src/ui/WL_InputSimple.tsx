@@ -6,7 +6,7 @@ import colors from '../theme/colors';
 const WL_InputSimple = ({ state, setState, placeholder, title, }: any) => {
 
     return (
-        <View style={{ marginHorizontal: rfSpacing['4xl'], }}>
+        <View style={styles.MH_4}>
             <Text style={styles.titleText}>{title}</Text>
             <View style={styles.container}>
                 <TextInput
@@ -25,6 +25,9 @@ const WL_InputSimple = ({ state, setState, placeholder, title, }: any) => {
 };
 
 const styles = StyleSheet.create({
+    MH_4: {
+        marginHorizontal: rfSpacing['4xl'],
+    },
     titleText: {
         fontSize: rfSpacing.xl,
         marginTop: rfSpacing.s,
