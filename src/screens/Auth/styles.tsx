@@ -65,7 +65,7 @@ export default StyleSheet.create({
   FS_XXL_C_W_FW_6: {
     fontSize: rfSpacing.xxl,
     color: colors.WL_White,
-    fontWeight:'600'
+    fontWeight: '600'
   },
   AI_C: {
     alignItems: 'center',
@@ -167,10 +167,37 @@ export default StyleSheet.create({
     textAlign: "center",
   },
   // WH Managemnt
+  inputStyle: {
+    backgroundColor: colors.PR_InputClor,
+    width: 'auto',
+    borderWidth: 0
+  },
+
   WHMnHeadertxt: {
     fontSize: rfSpacing.xxl,
     color: colors.WL_HeadingColor,
     fontWeight: 'bold'
+  },
+  WHMnListtxt: {
+    fontSize: rfSpacing.xl,
+    color: colors.WL_HeadingColor,
+    fontWeight: 'bold'
+  },
+  WHMnListCtxt: {
+    fontSize: rfSpacing.l,
+    color: colors.WL_HeadingColor,
+    fontWeight: 'bold'
+  },
+  slistbgRow: {
+    paddingLeft: rfSpacing.xxl,
+    backgroundColor: colors.WL_listBG,
+    paddingVertical: rfSpacing.xxl,
+  },
+  txtViewList: {
+    flex: 3,
+    paddingLeft: rfSpacing.xxl,
+    justifyContent: 'center',
+    paddingVertical: rfSpacing.xxl,
   },
   WHMnHeaderNumberTxt: {
     fontSize: rfSpacing['4xl'],
@@ -261,6 +288,7 @@ export default StyleSheet.create({
     color: colors.WL_HeadingColor,
     fontWeight: '600'
   },
+
   FS_XXL_C_H_FW_B: {
     fontSize: rfSpacing.xxl,
     color: colors.WL_HeadingColor,
@@ -393,6 +421,12 @@ export default StyleSheet.create({
   MT_L: {
     marginTop: rfSpacing.l
   },
+  MT_4: {
+    marginTop: rfSpacing['4xl']
+  },
+  MT_7: {
+    marginTop: rfSpacing['7xl']
+  },
   F2_JC_C_MH_4: {
     flex: 2,
     justifyContent: "center",
@@ -429,7 +463,66 @@ export default StyleSheet.create({
   MH_4: {
     marginHorizontal: rfSpacing['4xl']
   },
-
+  // Pin Code screen
+  codeFieldRoot: { marginTop: rfSpacing['4xl'] },
+  cell: {
+    borderRadius: rfSpacing.l,
+    width: rfSpacing['6xl'],
+    height: rfSpacing['7xl'],
+    lineHeight: rfSpacing['7xl'],
+    fontSize: rfSpacing['4xl'],
+    borderWidth: 1,
+    borderColor: '#00000030',
+    textAlign: 'center',
+  },
+  focusCell: {
+    borderColor: '#000',
+    textAlign: 'center',
+  },
+  iconBtnTextW:
+  {
+    fontSize: rfSpacing.l,
+    color: colors.WL_White,
+    marginLeft: rfSpacing.l,
+    textAlign: 'center'
+  },
+  iconBtnTextB: {
+    marginLeft: rfSpacing.l,
+    fontSize: rfSpacing.l,
+    textAlign: 'center',
+    color: colors.WL_Primary
+  },
+  iconBtnBGB: {
+    backgroundColor: '#D0E8FF',
+    paddingVertical: rfSpacing.l,
+    flexDirection: 'row', flex: 2,
+    borderRadius: rfSpacing.xl,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  iconBtnP: {
+    backgroundColor: colors.WL_Primary,
+    paddingVertical: rfSpacing.l,
+    flexDirection: 'row', flex: 1,
+    borderRadius: rfSpacing.xl,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  iconBtnSharpAC: {
+    backgroundColor: colors.WL_Primary,
+    paddingVertical: rfSpacing.l,
+    flexDirection: 'row', flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  iconBtnSharpINAC: {
+    backgroundColor: colors.WL_BorderColor,
+    paddingVertical: rfSpacing.l,
+    flexDirection: 'row', flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  tickIconSize: { height: rfSpacing.xxl, width: rfSpacing.xxl },
   //Login
   aLogin: {
     //  height: windowheight / 4,
@@ -490,10 +583,39 @@ export default StyleSheet.create({
     alignItems: 'flex-end',
     justifyContent: "center"
   },
+  f1_AI_C_JC_CC: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: "center"
+  },
   f2_AI_C_JC_C: {
     flex: 2,
     justifyContent: 'center',
     alignItems: "center"
+  },
+  ListItemBG: {
+    borderRadius: rfSpacing.s,
+    paddingVertical: rfSpacing.m,
+    marginHorizontal: rfSpacing['4xl'],
+    marginTop: rfSpacing.xl,
+    backgroundColor: colors.WL_White,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 5,
+  },
+  ListItemBGPer: {
+    borderRadius: rfSpacing.s,
+    paddingVertical: rfSpacing.m,
+    marginHorizontal: rfSpacing['4xl'],
+    //  marginBottom: rfSpacing.xl,
+    backgroundColor: colors.WL_White,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 5,
   },
   newRequestTxt: { color: colors.PR_White, fontSize: rfSpacing.l },
   plusImageSize: { height: rfSpacing['4xl'], width: rfSpacing['4xl'], },
@@ -512,6 +634,11 @@ export default StyleSheet.create({
     paddingHorizontal: rfSpacing.xxl,
     borderTopRightRadius: rfSpacing['4xl'],
     borderTopLeftRadius: rfSpacing['4xl'],
+  },
+  divModalFilterAddRole: {
+    backgroundColor: 'white',
+    paddingHorizontal: rfSpacing.xxl,
+    paddingBottom: rfSpacing.xxl,
   },
 
   //Pay_MenuItem

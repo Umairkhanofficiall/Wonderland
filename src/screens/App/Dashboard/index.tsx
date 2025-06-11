@@ -1,5 +1,5 @@
 import React, { useState, useContext, useEffect, useRef } from 'react';
-import { Alert, View, Text, FlatList } from 'react-native';
+import { Alert, View, Text, FlatList, Pressable } from 'react-native';
 
 import EcomContext from '../../../contextApi/DataProvider';
 import { removeUser, getDataContext } from '../../../storage';
@@ -23,8 +23,20 @@ import WL_DashBoardFig2 from '../../../ui/WL_DashBoardFig2';
 import ArrowRightIcon from '../../../assets/_DashBoard/ArrowRightIcon';
 import CompleteIcon from '../../../assets/_DashBoard/CompleteIcon';
 import PendingIcon from '../../../assets/_DashBoard/PendingIcon';
+import WL_RoleSelector from '../../../ui/WL_RoleSelector';
+import WL_RoleSelectorDashBoard from '../../../ui/WL_RoleSelectorDashboard';
+import WL_PrimaryButtonIcon from '../../../ui/WL_PrimaryButtonIcon';
+import WL_DashBoardHeader from '../../../ui/WL_DashBoardHeader';
+import PlusIcon from '../../../assets/_DashBoard/PlusIcon';
+import UserCodeIcon from '../../../assets/_Profile/UserCodeIcon';
+import ArrowIcon from '../../../assets/_PayRoll/ArrowIcon';
+import ArrowDownIcon from '../../../assets/_DashBoard/ArrowDownIcon';
+import EditIcon from '../../../assets/_DashBoard/EditIcon';
+import UserRoles from './UserRoles';
+import Permissions from './Permissions';
 export const DashBoardMain = ({ navigation }: any) => {
   const { UserAuthentic, setUserAuthentic, Data }: any = useContext(EcomContext);
+  const [selectedRole, setSelectedRole] = useState('User');
   //console.log(Data, "--->>");
 
   const TodayTaskData = [
@@ -77,110 +89,174 @@ export const DashBoardMain = ({ navigation }: any) => {
     },
   ];
 
-  const renderItemTodayTask = ({ item }) => {
-    return (
-      <View style={{
-        //  flexDirection: "row",
-        borderRadius: rfSpacing.s,
-        paddingVertical: rfSpacing.m,
-        paddingLeft: rfSpacing.m,
-        marginHorizontal: rfSpacing['4xl'],
-        marginTop: rfSpacing.xl,
-        backgroundColor: colors.WL_White,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.1,
-        shadowRadius: 5,
-        elevation: 5,
-      }}>
-        <View style={{ flexDirection: "row" }}>
-          <View style={{ flex: 6, }}>
-            <View>
-              <Text style={{
-                fontSize: rfSpacing.xl,
-                color: colors.WL_Primary,
-                paddingVertical: rfSpacing.l,
-                fontWeight: 'bold'
-              }}>{item.time} - {item.itemName}</Text>
-            </View>
-            <View style={{ flex: 1 }}>
-              <View style={{ flex: 2 }}>
-                <Text style={{
-                  fontSize: rfSpacing.l,
-                  color: colors.WL_DescLightGray,
-                  fontWeight: 'bold'
-                }}>Batch: {item.Batch} Storage: {item.storageNumber}</Text>
+  const RolesData = [
+    {
+      id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+      type: 'Administrator',
+      description: 'Full system access with all permissions',
+    },
+    {
+      id: '3ac68afc-c605-48d3-a4f8-fbd91aa97f63',
+      type: 'QC Manager',
+      description: 'Manages quality control processes and approvals',
+    },
+    {
+      id: '58694a0f-3da1-471f-bd96-145571e29d72',
+      type: 'QC Inspector',
+      description: 'Performs quality checks and submits reports',
+    },
+    {
+      id: '58694a0f-3da1-471f-bd96-145571e29d322',
+      type: 'Viewer',
+      description: 'View-only access to reports and dashboards',
+    },
+  ];
+  const PermissionData = [
 
-              </View>
+    {
+      "Heading": "Warehouse Management",
+      "modules": [
+        {
+          id: 'bd7acbea-c1b1-46css2-aed5-3ad53abb28ba',
+          section: 'Warehouse & inventory',
+          create: false,
+          view: true,
+          edit: false,
+        },
+        {
+          id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+          section: 'Inbound',
+          create: true,
+          view: true,
+          edit: false,
+        },
+        {
+          id: '3ac68afc-c605-48d3-a4f8-fbd91aa97f63',
+          section: 'Logistics',
+          create: true,
+          view: true,
+          edit: false,
+        },
+        {
+          id: '58694a0f-3da1-471f-bd96-145571e29d72',
+          section: 'Pick & Pack',
+          create: true,
+          view: true,
+          edit: false,
+        },
+        {
+          id: '58694a0f-3da1-471f-bd96-145571e29d322',
+          section: 'Production',
+          create: false,
+          view: true,
+          edit: false,
+        },
+      ]
+    },
+    {
+      "Heading": "User Settings",
+      "modules": [
+        {
+          id: 'bd7acbea-c1b1-46css2-aed5-3ad53abb28ba',
+          section: 'User Profile',
+          create: false,
+          view: true,
+          edit: false,
+        },
+        {
+          id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+          section: 'Role',
+          create: true,
+          view: true,
+          edit: false,
+        },
+        {
+          id: '3ac68afc-c605-48d3-a4f8-fbd91aa97f63',
+          section: 'Permission',
+          create: true,
+          view: true,
+          edit: false,
+        },
 
-            </View>
-          </View>
-          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-            <ArrowRightIcon />
-          </View>
-        </View>
-
-      </View>
-    );
-  };
-
-  const renderItemRecentChecks = ({ item }) => {
-    return (
-      <View style={{
-        //  flexDirection: "row",
-        borderRadius: rfSpacing.s,
-        paddingVertical: rfSpacing.m,
-        marginHorizontal: rfSpacing['4xl'],
-        marginTop: rfSpacing.xl,
-        backgroundColor: colors.WL_White,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.1,
-        shadowRadius: 5,
-        elevation: 5,
-      }}>
-        <View style={{ flexDirection: 'row' }}>
-          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}></View>
-          <View style={{ flex: 5 }}>
-            <View>
-              <Text style={{
-                fontSize: rfSpacing.xl,
-                color: colors.WL_Primary,
-                paddingVertical: rfSpacing.l,
-                fontWeight: 'bold'
-              }}>{item.time} - {item.itemName}</Text>
-            </View>
-            <View style={{ flex: 1 }}>
-              <View style={{ flex: 2 }}>
-                <Text style={{
-                  fontSize: rfSpacing.l,
-                  color: colors.WL_DescLightGray,
-                  fontWeight: 'bold'
-                }}>Batch: {item.Batch} Storage: {item.storageNumber}</Text>
-              </View>
-            </View>
-
-          </View>
-          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-            <ArrowRightIcon />
-          </View>
-        </View>
+      ]
+    },
 
 
-      </View>
-    );
-  };
+
+  ];
+
+
 
   return (
     <ScroolAuth>
       <WL_Header
         heading={'Dashboard'}
         MenuPress={() => navigation.dispatch(DrawerActions.openDrawer())}
-        //   MenuPress={() => Alert.alert('MenuPress')}
         NotificationPress={() => Alert.alert('NotificationPress')}
         ThemePress={() => Alert.alert('ThemePress')}
       />
-      <View style={styles.FD_R_MH_4_MT_4_G_10}>
+      <WL_RoleSelectorDashBoard selectedRole={selectedRole} setSelectedRole={setSelectedRole} />
+
+      {selectedRole == 'User' ? <UserRoles RolesData={RolesData} /> : <Permissions PermissionData={PermissionData} />}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      {/* this is Dahboard Section */}
+
+      {/* <View
+        style={styles.F1_JC_E_MB_L}>
+        <WL_PrimaryButtonIcon
+          Title="Add Role"
+          //  PressFun={handleSubmit} TwoFA
+          PressFun={() => navigation.navigate('AccountSecurity')}
+        // PressFun={() => props.navigation.navigate('SignUp')}
+        //  PressFun={() => setUserAuthentic(true)}
+        />
+      </View> */}
+
+      {/* <View style={styles.FD_R_MH_4_MT_4_G_10}>
         <WL_DashBoardFig2
           CircleIcon={CompleteIcon}
           title={"Completed"} digit={200}
@@ -191,35 +267,29 @@ export const DashBoardMain = ({ navigation }: any) => {
           digit={4}
           bgColor={'#E4F8E9'}
         />
-        {/* <WL_DashBoardFig1
-          CircleIcon={LowStockIcon}
-          title={"Low Stock Items"}
-          digit={3}
-          bgColor={'#FAE4E6'}
-        /> */}
-      </View>
+      </View> */}
 
-      <WL_ListHeader title={'Todays Tasks'} pressFun={() => Alert.alert('get list')} />
+      {/* <WL_ListHeader title={'Todays Tasks'} pressFun={() => Alert.alert('get list')} /> */}
 
-      <FlatList
+      {/* <FlatList
         data={TodayTaskData}
         keyExtractor={item => item.id}
         renderItem={renderItemTodayTask}
-      />
+      />  */}
 
-      <WL_ListHeader title={'Recent Checks'} pressFun={() => Alert.alert('get list')} />
+      {/* <WL_ListHeader title={'Recent Checks'} pressFun={() => Alert.alert('get list')} /> */}
 
-      <FlatList
+      {/* <FlatList
         data={RecentChecksData}
         keyExtractor={item => item.id}
         renderItem={renderItemRecentChecks}
-      />
-      <View style={styles.MV_L}>
+      /> */}
+      {/* <View style={styles.MV_L}>
         <WL_PrimaryButtonHollow
           Title={'Load More Checks'}
           PressFun={() => Alert.alert('Fetch More')}
         />
-      </View>
+      </View> */}
 
 
 

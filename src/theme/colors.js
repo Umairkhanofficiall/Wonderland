@@ -1,6 +1,7 @@
 
 export default {
 
+
   WL_Primary: "#0B6FD1",
   WL_White: '#ffffff',
   WL_BorderColor: "#C8C8C8",
@@ -9,6 +10,10 @@ export default {
   WL_DescLightGray: '#5c6670',
   WL_Red: '#DE2424',
   WL_blueish: "#e6f0fa",
+  WL_listBG: "#EDEDED",
+
+  WL_btnGray: '#D7D7D76E',
+
 
   MainPrimaryColor: '#6E39CB',
   PR_inputGray: '#796892',

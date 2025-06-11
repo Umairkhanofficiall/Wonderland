@@ -41,10 +41,20 @@ export const AccountSecurity = ({ navigation }: any) => {
   };
 
   const valChangeFunF = () => {
-    setswitchValF(!switchValF);
+    if (switchValS == true) {
+      setswitchValF(!switchValF);
+    } else {
+      navigation.navigate('FaceSetting');
+    }
+
   }
   const valChangeFunS = () => {
-    setswitchValS(!switchValS);
+    if (switchValS == true) {
+      setswitchValS(!switchValS);
+    } else {
+      navigation.navigate('PinSetting');
+    }
+
   }
   const valChangeFunA = () => {
     setswitchValA(!switchValA);
@@ -52,14 +62,6 @@ export const AccountSecurity = ({ navigation }: any) => {
 
   return (
     <ScroolAuth>
-      {/* <WL_Header
-        heading={'Profile'}
-        MenuPress={() => navigation.dispatch(DrawerActions.openDrawer())}
-        NotificationPress={() => Alert.alert('NotificationPress')}
-        ThemePress={() => Alert.alert('ThemePress')}
-      /> 
-      AccountSecurity
-      */}
       <WL_HeaderProfile
         title={'Account Security'}
         MenuPress={() => navigation.dispatch(DrawerActions.openDrawer())}

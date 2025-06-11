@@ -36,13 +36,13 @@ export function DrawerContent(props) {
 
   return (
     <ViewScrool>
-      <StatusBar barStyle="dark-content" translucent={true} />
+      <StatusBar barStyle="dark-content" translucent={false} />
       <View {...props}>
         <View style={styles.container}>
           {/* Profile Section */}
-          <Pressable 
-          onPress={() => props.navigation.navigate('ProfileStackNavigator')}
-          style={styles.profileSection}>
+          <Pressable
+            onPress={() => props.navigation.navigate('ProfileStackNavigator')}
+            style={styles.profileSection}>
             <Image
               source={{ uri: 'https://randomuser.me/api/portraits/men/1.jpg' }}
               style={styles.profileImage}
@@ -107,8 +107,8 @@ export function DrawerContent(props) {
 
           {/* Logout */}
           <TouchableOpacity
-          onPress={()=>setUserAuthentic(false)}
-          style={styles.logout}>
+            onPress={() => setUserAuthentic(false)}
+            style={styles.logout}>
             {/* <Icon name="logout" size={20} color="red" /> */}
             <LogOutIcon />
             <Text style={styles.logoutText}>Logout</Text>
@@ -125,7 +125,7 @@ export function DrawerContent(props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    marginTop: rfSpacing['4xl'],
+    // marginTop: rfSpacing['4xl'],
     // backgroundColor: colors.WL_White,
     // borderTopRightRadius: 30,
     //  borderBottomRightRadius: 30,

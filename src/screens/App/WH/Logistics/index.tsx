@@ -239,7 +239,7 @@ export const WH_Logistics = ({ navigation }: any) => {
                 titlethirdIn={'Location'} placeholderthirdIn={'WareHouse Locaion'}
 
                 fourthIn={item} setfourthIn={setsetItem}
-                titlefourthIn={'Vehical'} placeholderfourthIn={'Vehical Type'}
+                titlefourthIn={'vehicle'} placeholderfourthIn={'vehicle Type'}
 
                 fifthIn={item} setfifthIn={setsetItem}
                 titlefifthIn={'Vessel NO.'} placeholderfifthIn={'Vessel Number'}

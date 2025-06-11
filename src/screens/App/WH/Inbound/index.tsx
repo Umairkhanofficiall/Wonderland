@@ -19,6 +19,7 @@ import WL_WHHeader from '../../../../ui/WL_WHHeader';
 import WL_WHMRow from '../../../../ui/WL_WHMRow';
 import WL_WHMRowSingle from '../../../../ui/WL_WHMRowSingle';
 import WL_ModalFilterWH from '../../../../ui/WL_ModalFilterWH';
+import WL_SearchHeader from '../../../../ui/WL_SearchHeader';
 
 export const WH_Inbound = ({ navigation }: any) => {
     const [activeSection, setactiveSection] = useState([]);
@@ -85,6 +86,25 @@ export const WH_Inbound = ({ navigation }: any) => {
             bussinesPartner: 'bussinesPartner 3',
             Employee: 'Employee 3',
         },
+    ];
+    const TodayTaskSearchData = [
+        {
+            id: 'bd7acbea-c1b1-46c2-aed5-3ad53abb28ba',
+            itemName: 'BlueBerry 1',
+            status: 'Completed',
+            number: "#1",
+
+            type: 'Inbound',
+            orderNo: 'orderNo 1',
+            vehicalNo: 'vehicalNo 1',
+            destination: 'destination 1',
+            pallets: 'pallets 1',
+            transportCompany: 'transportCompany 1',
+            modeOfTransport: 'modeOfTransport 1',
+            bussinesPartner: 'bussinesPartner 1',
+            Employee: 'Employee 1',
+        },
+
     ];
 
     const renderHeader = (section, _, isActive) => {
@@ -193,6 +213,22 @@ export const WH_Inbound = ({ navigation }: any) => {
                 touchableComponent={TouchableOpacity}
             />
             <View style={styles.MT_L}></View>
+            <WL_SearchHeader heading={'Pallet Information'} />
+
+            <View style={[styles.AI_C_JC_C_MT_L,styles.MV_L]}>
+                <Text style={styles.FS_XXL_C_H_FW_B}>Item: Strawberry</Text>
+            </View>
+
+            <Accordion
+                activeSections={activeSection}
+                sections={TodayTaskSearchData}
+                renderHeader={renderHeader}
+                renderContent={renderContent}
+                onChange={updateSections}
+                duration={400}
+                touchableComponent={TouchableOpacity}
+            />
+
 
             <WL_ModalFilterWH
                 toggleModal={toggleModal} isModalVisible={isModalVisible}
@@ -222,9 +258,6 @@ export const WH_Inbound = ({ navigation }: any) => {
                 eightIn={item} seteightIn={setsetItem}
                 titleeightIn={'Plate NO.'} placeholdereightIn={'Plate Number'}
             />
-
-
-
         </ScroolAuth>
     );
 };
