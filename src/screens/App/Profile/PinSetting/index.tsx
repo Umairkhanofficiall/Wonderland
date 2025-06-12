@@ -131,7 +131,7 @@ export const PinSetting = ({ navigation }: any) => {
           </View>
           <View style={styles.f1}>
             <WL_PrimaryButton
-              Title="Verify"
+              Title="Create Pin"
               PressFun={() => Alert.alert('Login Pin Saved')}
             />
           </View>

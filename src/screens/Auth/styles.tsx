@@ -100,6 +100,12 @@ export default StyleSheet.create({
     justifyContent: "center",
     marginVertical: rfSpacing['4xl']
   },
+  F1_JC_C_MV_4: {
+    flex: 1,
+    // alignItems: "flex-end",
+    justifyContent: "center",
+    marginVertical: rfSpacing['4xl']
+  },
   FW_7_C_D_FS_XL: {
     fontWeight: '600',
     color: colors.PR_HeadingColor,

@@ -43,7 +43,7 @@ export const BottomTabNavigator = () => {
         component={DashBoardNavigator}
       />
 
-      <BottomStack.Screen
+      {/* <BottomStack.Screen
         options={{
           tabBarIcon: ({ focused, color, size }) => (
             focused ? <OrdersAC /> : <OrdersINAC />
@@ -51,7 +51,7 @@ export const BottomTabNavigator = () => {
         }}
         name="Orders"
         component={OrdersNavigator}
-      />
+      /> */}
 
       <BottomStack.Screen
         options={{
@@ -62,7 +62,7 @@ export const BottomTabNavigator = () => {
         name="Warehouse"
         component={WHStackNavigator}
       />
-      <BottomStack.Screen
+      {/* <BottomStack.Screen
         options={{
           tabBarIcon: ({ focused, color, size }) => (
             focused ? <ReportAC /> : <ReportINAC />
@@ -70,7 +70,7 @@ export const BottomTabNavigator = () => {
         }}
         name="Report"
         component={ReportStackNavigator}
-      />
+      /> */}
     </BottomStack.Navigator>
   );
 };

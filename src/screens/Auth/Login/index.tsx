@@ -222,6 +222,14 @@ export const Login: React.FC<Props> = props => {
                   }}>
                   <View style={styles.F1_FD_R}>
 
+                    <TouchableOpacity
+                   //   onPress={() => Alert.alert('Design Screen Missing')}
+                        onPress={() => props.navigation.navigate('PinLogin')}
+                      style={styles.F1_JC_C_MV_4}>
+                      <Text style={styles.FW_7_C_B_FS_L}>
+                       Login With Pin
+                      </Text>
+                    </TouchableOpacity>
                   </View>
 
                   <TouchableOpacity
@@ -243,7 +251,7 @@ export const Login: React.FC<Props> = props => {
                   // PressFun={() => props.navigation.navigate('SignUp')}
                   PressFun={() => setUserAuthentic(true)}
                 />
-          
+
               </View>
             </>
           )}

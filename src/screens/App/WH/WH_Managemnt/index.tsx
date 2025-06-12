@@ -132,12 +132,12 @@ export const WH_Management = ({ navigation }: any) => {
 
                 <WL_WHMRow
                     keyL={'ItemCode :'}
-                    keyR={'Allocted :'}
+                    keyR={'Allocated :'}
                     valueL={section.itemCode}
                     valueR={section.allocated}
                 />
                 <WL_WHMRow
-                    keyL={'Origion :'}
+                    keyL={'Origin :'}
                     keyR={'Availble :'}
                     valueL={section.origion}
                     valueR={section.availble}
@@ -249,7 +249,7 @@ export const WH_Management = ({ navigation }: any) => {
                 titlethirdIn={'Location'} placeholderthirdIn={'WareHouse Locaion'}
 
                 fourthIn={item} setfourthIn={setsetItem}
-                titlefourthIn={'Vehical'} placeholderfourthIn={'Vehical Type'}
+                titlefourthIn={'Vehicle'} placeholderfourthIn={'Vehicle Type'}
 
                 fifthIn={item} setfifthIn={setsetItem}
                 titlefifthIn={'Vessel NO.'} placeholderfifthIn={'Vessel Number'}

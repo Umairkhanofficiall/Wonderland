@@ -19,6 +19,9 @@ const WL_ModalAR = ({ toggleModal, isModalVisible, RoleName, setRoleName,
     const [openStates, setOpenStates] = useState({});
     const [valueStates, setValueStates] = useState({});
 
+    const [openStatesA, setOpenStatesA] = useState({});
+    const [valueStatesA, setValueStatesA] = useState({});
+
     // const [valueRM, setValueRM] = useState(null);
     const [itemsRM, setItemsRM] = useState([
         { label: 'Role Name 1', value: 'Role Name 1' },
@@ -67,6 +70,7 @@ const WL_ModalAR = ({ toggleModal, isModalVisible, RoleName, setRoleName,
             action: '',
         },
     ];
+
     const renderPermissionHeader = ({ item }) => {
         return (
             <View style={{
@@ -75,32 +79,36 @@ const WL_ModalAR = ({ toggleModal, isModalVisible, RoleName, setRoleName,
                 paddingVertical: rfSpacing.xxl,
             }}>
 
-                <View style={{ flex: 1, paddingLeft: rfSpacing.xxl }}>
+                <View style={{ flex: 1, }}>
                     <Text style={{
                         fontSize: rfSpacing.m,
                         color: colors.WL_Primary,
-                        fontWeight: 'bold'
+                        fontWeight: 'bold',
+                        textAlign: 'center'
                     }}>Name</Text>
                 </View>
                 <View style={{ flex: 1, }}>
                     <Text style={{
                         fontSize: rfSpacing.m,
                         color: colors.WL_Primary,
-                        fontWeight: 'bold'
+                        fontWeight: 'bold',
+                        textAlign: 'center'
                     }}>Employee ID</Text>
                 </View>
-                <View style={{ flex: 1, }}>
+                <View style={{ flex: 2, }}>
                     <Text style={{
                         fontSize: rfSpacing.m,
                         color: colors.WL_Primary,
-                        fontWeight: 'bold'
+                        fontWeight: 'bold',
+                        textAlign: 'center'
                     }}>Assigned Role</Text>
                 </View>
                 <View style={{ flex: 2 }}>
                     <Text style={{
                         fontSize: rfSpacing.m,
                         color: colors.WL_Primary,
-                        fontWeight: 'bold'
+                        fontWeight: 'bold',
+                        textAlign: 'center'
                     }}>Action</Text>
                 </View>
             </View>
@@ -110,44 +118,48 @@ const WL_ModalAR = ({ toggleModal, isModalVisible, RoleName, setRoleName,
         const isOpen = openStates[item.id] || false;
         const selectedValue = valueStates[item.id] || null;
 
+        const isOpenA = openStatesA[item.id] || false;
+        const selectedValueA = valueStatesA[item.id] || null;
+
         const handleSetOpen = (open) => {
             setOpenStates(prev => ({
                 ...prev,
                 [item.id]: open,
             }));
         };
-
-        const handleSetValue = (value) => {
-            console.log('Selected:', value);
-            setValueStates(prev => ({
+        const handleSetOpenA = (open) => {
+            setOpenStatesA(prev => ({
                 ...prev,
-                [item.id]: value,
+                [item.id]: open,
             }));
         };
+
+
         return (
             <View style={{
                 flexDirection: 'row',
-                // backgroundColor: '#C8D5FF',
                 borderWidth: 1,
                 borderColor: colors.WL_BorderColor,
                 paddingVertical: rfSpacing.xxl,
             }}>
 
-                <View style={{ flex: 1, paddingLeft: rfSpacing.xxl }}>
+                <View style={{ flex: 1,justifyContent:'center' }}>
                     <Text style={{
                         fontSize: rfSpacing.m,
                         color: colors.WL_HeadingColor,
-                        fontWeight: 'bold'
+                        fontWeight: 'bold',
+                        textAlign:'center'
                     }}>{item.name}</Text>
                 </View>
-                <View style={{ flex: 1, }}>
+                <View style={{ flex: 1,justifyContent:'center' }}>
                     <Text style={{
                         fontSize: rfSpacing.m,
                         color: colors.WL_HeadingColor,
                         fontWeight: 'bold'
                     }}>{item.employeeID}</Text>
                 </View>
-                <View style={{ flex: 2, alignItems: 'center' }}>
+
+                <View style={styles.f2_AI_C_JC_C}>
                     <DropDownPicker
                         style={styles.inputStyle}
                         textStyle={styles.dropdownText}
@@ -178,14 +190,14 @@ const WL_ModalAR = ({ toggleModal, isModalVisible, RoleName, setRoleName,
                         }}
                     />
                 </View>
-                <View style={{ flex: 2, alignItems: 'center' }}>
+                <View style={styles.f2_AI_C_JC_C}>
                     <DropDownPicker
                         style={styles.inputStyle}
                         textStyle={styles.dropdownText}
 
                         disableBorderRadius={true}
-                        open={isOpen}
-                        value={selectedValue}
+                        open={isOpenA}
+                        value={selectedValueA}
                         listMode="MODAL"
                         placeholder={"Select Action "}
                         placeholderStyle={{
@@ -193,13 +205,13 @@ const WL_ModalAR = ({ toggleModal, isModalVisible, RoleName, setRoleName,
                             fontSize: rfSpacing.l,
                         }}
                         items={itemsA}
-                        setOpen={handleSetOpen}
+                        setOpen={handleSetOpenA}
                         //   setValue={handleSetValue}
                         //     onSelectItem={handleSetValue}
                         setItems={setItemsA}
                         onSelectItem={selectedItem => {
                             console.log(selectedItem, '---->');
-                            setValueStates(prev => ({
+                            setValueStatesA(prev => ({
                                 ...prev,
                                 [item.id]: selectedItem.value,
                             }));
@@ -218,19 +230,16 @@ const WL_ModalAR = ({ toggleModal, isModalVisible, RoleName, setRoleName,
             isVisible={isModalVisible}>
             <View style={styles.divModalFilterAddRole}>
 
-                <View style={{ flexDirection: 'row', marginVertical: rfSpacing['4xl'] }}>
-                    <View style={{ flex: 1 }}>
+                <View style={[styles.FD_R,styles.MV_L,styles.MT_4]}>
+                    <View style={styles.f1}>
                         <Text style={styles.WHMListValueText}>Assign Role</Text>
                     </View>
                     <Pressable
                         onPress={() => toggleModal()}
-                        style={{ flex: 1, alignItems: 'flex-end' }}>
+                        style={styles.f1_AI_FE}>
                         <CrossIcon />
                     </Pressable>
                 </View>
-
-
-
 
                 <FlatList
                     data={PermissionData}

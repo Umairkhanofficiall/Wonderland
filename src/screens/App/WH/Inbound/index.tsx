@@ -137,7 +137,7 @@ export const WH_Inbound = ({ navigation }: any) => {
                     valueR={section.orderNo}
                 />
                 <WL_WHMRowSingle
-                    keyL={'Vehical No :'}
+                    keyL={'Vehicle No :'}
                     //   keyR={'Destination :'}
                     valueL={section.vehicalNo}
                 // valueR={section.destination}
@@ -148,6 +148,89 @@ export const WH_Inbound = ({ navigation }: any) => {
                     valueL={section.destination}
                 // valueR={section.destination}
                 />
+            </View>
+        );
+    };
+    const renderHeaderPallet = (section, _, isActive) => {
+        return (
+            <View
+                style={[isActive ? styles.WHMListDivH : styles.WHMListDivInAcH]}>
+                <View style={styles.FD_R}>
+                    <View style={styles.F3_PT_M}>
+                        <Text style={styles.FS_XXL_C_H_FW_B}>Item: {section?.itemName}</Text>
+                    </View>
+
+                </View>
+                <View style={styles.MT_L}></View>
+
+                <WL_WHMRow
+                    keyL={'Box Qunatity:'}
+                    keyR={'Box Type No:'}
+                    valueL={section.type}
+                    valueR={section.orderNo}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Order No:'}
+                    //   keyR={'Destination :'}
+                    valueL={section.vehicalNo}
+                // valueR={section.destination}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Pallet Quantity:'}
+                    //   keyR={'Destination :'}
+                    valueL={section.destination}
+                // valueR={section.destination}
+                />
+            </View>
+        );
+    };
+    const renderContentPallet = (section, _, isActive) => {
+        return (
+            <View
+                style={[isActive ? styles.WHMListDiv : styles.WHMListDivInAc]}>
+                <WL_WHMRowSingle
+                    keyL={'Pallet type :'}
+                    valueL={section.pallets}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Brand :'}
+                    valueL={section.transportCompany}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Pack type :'}
+                    valueL={section.modeOfTransport}
+                />
+
+                <WL_WHMRowSingle
+                    keyL={'3rd party pallet ID :'}
+                    valueL={section.bussinesPartner}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Unit :'}
+                    valueL={section.Employee}
+                />
+
+                <WL_WHMRowSingle
+                    keyL={'GGN :'}
+                    valueL={section.Employee}
+                />
+
+                <WL_WHMRowSingle
+                    keyL={'Origin :'}
+                    valueL={section.Employee}
+                />
+
+                <WL_WHMRowSingle
+                    keyL={'Variety :'}
+                    valueL={section.Employee}
+                />
+
+                <WL_WHMRowSingle
+                    keyL={'Grower :'}
+                    valueL={section.Employee}
+                />
+
+
             </View>
         );
     };
@@ -215,15 +298,15 @@ export const WH_Inbound = ({ navigation }: any) => {
             <View style={styles.MT_L}></View>
             <WL_SearchHeader heading={'Pallet Information'} />
 
-            <View style={[styles.AI_C_JC_C_MT_L,styles.MV_L]}>
-                <Text style={styles.FS_XXL_C_H_FW_B}>Item: Strawberry</Text>
+            <View style={[styles.AI_C_JC_C_MT_L, styles.MV_L]}>
+                <Text style={styles.FS_XXL_C_H_FW_B}>Item: BlueBerry</Text>
             </View>
 
             <Accordion
                 activeSections={activeSection}
                 sections={TodayTaskSearchData}
-                renderHeader={renderHeader}
-                renderContent={renderContent}
+                renderHeader={renderHeaderPallet}
+                renderContent={renderContentPallet}
                 onChange={updateSections}
                 duration={400}
                 touchableComponent={TouchableOpacity}
@@ -244,7 +327,7 @@ export const WH_Inbound = ({ navigation }: any) => {
                 titlethirdIn={'Location'} placeholderthirdIn={'WareHouse Locaion'}
 
                 fourthIn={item} setfourthIn={setsetItem}
-                titlefourthIn={'Vehical'} placeholderfourthIn={'Vehical Type'}
+                titlefourthIn={'Vehicle'} placeholderfourthIn={'Vehicle Type'}
 
                 fifthIn={item} setfifthIn={setsetItem}
                 titlefifthIn={'Vessel NO.'} placeholderfifthIn={'Vessel Number'}

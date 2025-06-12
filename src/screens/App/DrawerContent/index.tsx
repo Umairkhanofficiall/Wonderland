@@ -73,13 +73,17 @@ export function DrawerContent(props) {
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.item}
-            onPress={() => props.navigation.navigate('Orders')}>
+            onPress={() => Alert.alert('Orders')}
+          //   onPress={() => props.navigation.navigate('Orders')}
+          >
             <OrdersAC />
             <Text style={styles.label}>Orders</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.item}
-            onPress={() => props.navigation.navigate('Report')}>
+            onPress={() => Alert.alert('Report')}
+          // onPress={() => props.navigation.navigate('Report')}
+          >
             <ReportAC />
             <Text style={styles.label}>Report</Text>
           </TouchableOpacity>
@@ -87,18 +91,18 @@ export function DrawerContent(props) {
           <View style={styles.divider} />
 
 
-          <TouchableOpacity style={styles.item} onPress={() => Alert.alert('aaaa')}>
+          <TouchableOpacity style={styles.item} onPress={() => Alert.alert('Mode')}>
             <ThemeBlueIcon />
             <Text style={styles.label}>Dark Mode</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.item} onPress={() => Alert.alert('aaaa')}>
+          <TouchableOpacity style={styles.item} onPress={() => Alert.alert('Settings')}>
             <SettingsIcon />
             <Text style={styles.label}>Settings</Text>
           </TouchableOpacity>
 
 
-          <TouchableOpacity style={styles.item} onPress={() => Alert.alert('aaaa')}>
+          <TouchableOpacity style={styles.item} onPress={() => Alert.alert('Help and Support')}>
             <HelpIcon />
             <Text style={styles.label}>Help and Support</Text>
           </TouchableOpacity>
