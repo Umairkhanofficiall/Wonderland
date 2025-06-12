@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Dimensions, ScrollView, Text } from 'react-native';
+import { View, Dimensions, ScrollView, Text, Pressable } from 'react-native';
 
 import Modal from 'react-native-modal';
 import styles from '../screens/Auth/styles';
@@ -22,9 +22,11 @@ const WL_ModalAddRole = ({ toggleModal, isModalVisible, RoleName, setRoleName,
                     <View style={{ flex: 1 }}>
                         <Text style={styles.WHMListValueText}>Add Role</Text>
                     </View>
-                    <View style={{ flex: 1, alignItems: 'flex-end' }}>
+                    <Pressable
+                    onPress={()=>toggleModal()}
+                    style={{ flex: 1, alignItems: 'flex-end' }}>
                         <CrossIcon />
-                    </View>
+                    </Pressable>
                 </View>
 
                 <View>

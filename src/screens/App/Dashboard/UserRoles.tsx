@@ -90,6 +90,7 @@ const UserRoles = ({ RolesData, }: any) => {
                     <Text style={styles.iconBtnTextW}>Add Role</Text>
                 </Pressable>
             </View>
+            
             <FlatList
                 data={RolesData}
                 keyExtractor={item => item.id}

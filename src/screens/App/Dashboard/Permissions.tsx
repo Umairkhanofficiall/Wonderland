@@ -111,7 +111,7 @@ const Permissions = ({ PermissionData, }: any) => {
                     <DropDownPicker
                         style={styles.inputStyle}
                         disableBorderRadius={true}
-                        listMode="MODAL"
+                     //   listMode="MODAL"
                         open={openRM}
                         value={valueRM}
                         placeholder={"Select Role "}

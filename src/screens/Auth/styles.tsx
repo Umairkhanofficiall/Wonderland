@@ -168,9 +168,13 @@ export default StyleSheet.create({
   },
   // WH Managemnt
   inputStyle: {
+    width: 'auto',//
     backgroundColor: colors.PR_InputClor,
-    width: 'auto',
-    borderWidth: 0
+    borderWidth: 1,
+  },
+  dropdownText: {
+    fontSize: rfSpacing.m,
+    color: colors.WL_DescLightGray,
   },
 
   WHMnHeadertxt: {
