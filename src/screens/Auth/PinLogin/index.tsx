@@ -18,14 +18,17 @@ import colors from '../../../theme/colors';
 import Pay_DescriptionC from '../../../ui/Pay_DescriptionC';
 import WL_PrimaryButtonHollow from '../../../ui/WL_PrimaryButtonHollow';
 import WL_PrimaryButton from '../../../ui/WL_PrimaryButton';
-import WL_HeaderProfile from '../../../ui/WL_HeaderProfile';
 import {
   CodeField,
   Cursor,
   useBlurOnFulfill,
   useClearByFocusCell,
 } from 'react-native-confirmation-code-field';
+
+
+
 const CELL_COUNT = 4;
+
 export const PinLogin = ({ navigation }: any) => {
   const { UserAuthentic, setUserAuthentic, Data }: any = useContext(EcomContext);
   console.log(Data, "--->>");
@@ -137,6 +140,16 @@ export const PinLogin = ({ navigation }: any) => {
           </View>
         </View>
       </View>
+
+
+
+
+      <Pay_DescriptionC
+        Title={'App Version 0.0.3'}
+      />
+
+
+
     </ScroolAuth>
   );
 };

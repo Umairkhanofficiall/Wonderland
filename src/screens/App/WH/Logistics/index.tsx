@@ -131,23 +131,21 @@ export const WH_Logistics = ({ navigation }: any) => {
                 <View style={{ marginTop: rfSpacing.l }}></View>
 
                 <WL_WHMRow
-                    keyL={'Type :'}
-                    keyR={'Order No :'}
+                    keyL={'Box Type :'}
+                    keyR={'Brand :'}
                     valueL={section.type}
                     valueR={section.orderNo}
                 />
-                <WL_WHMRowSingle
-                    keyL={'Vehical No :'}
-                    //   keyR={'Destination :'}
+                <WL_WHMRow
+                    keyL={'Packaging :'}
+                    keyR={'Quantity :'}
                     valueL={section.vehicalNo}
-                // valueR={section.destination}
+                    valueR={section.destination}
                 />
-                <WL_WHMRowSingle
-                    keyR={'Vehical No :'}
-                    //   keyR={'Destination :'}
-                    valueR={section.vehicalNo}
-                // valueR={section.destination}
-                />
+
+
+
+
             </View>
         );
     };
@@ -156,27 +154,72 @@ export const WH_Logistics = ({ navigation }: any) => {
             <View
                 style={[isActive ? styles.WHMListDiv : styles.WHMListDivInAc]}>
                 <WL_WHMRowSingle
-                    keyL={'Pallets :'}
+                    keyL={'Pallet Type:'}
                     valueL={section.pallets}
                 />
+                <WL_WHMRowSingle
+                    keyL={'Variety:'}
+                    valueL={section.pallets}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Delivery Note:'}
+                    valueL={section.pallets}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Truck License:'}
+                    valueL={section.pallets}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Transport Company:'}
+                    valueL={section.pallets}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Delivery Day/Time :'}
+                    valueL={section.pallets}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Departure Day/Time:'}
+                    valueL={section.pallets}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Transport Order:'}
+                    valueL={section.pallets}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Departure Day/Time:'}
+                    valueL={section.pallets}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Unit:'}
+                    valueL={section.pallets}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Transport Space:'}
+                    valueL={section.pallets}
+                />
+                <WL_WHMRowSingle
+                    keyL={'Allocated:'}
+                    valueL={section.pallets}
+                />
+
                 <WL_WHMRowSingle
                     keyL={'Transport Company :'}
                     valueL={section.transportCompany}
                 />
                 <WL_WHMRowSingle
-                    keyL={'Mode Of Transport :'}
+                    keyL={'Pallet Quantity :'}
                     valueL={section.modeOfTransport}
                 />
                 <WL_WHMRowSingle
-                    keyL={'Supplier :'}
+                    keyL={'Pallets Change :'}
                     valueL={section.supplier}
                 />
                 <WL_WHMRowSingle
-                    keyL={'Bussines Partner :'}
+                    keyL={'Business Partner:'}
                     valueL={section.bussinesPartner}
                 />
                 <WL_WHMRowSingle
-                    keyL={'Employee :'}
+                    keyL={'Picker & Time :'}
                     valueL={section.Employee}
                 />
 

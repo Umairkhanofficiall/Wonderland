@@ -164,17 +164,17 @@ export const WH_Inbound = ({ navigation }: any) => {
                 <View style={styles.MT_L}></View>
 
                 <WL_WHMRow
-                    keyL={'Box Qunatity:'}
-                    keyR={'Box Type No:'}
+                    keyL={'Box Quantity:'} 
+                    keyR={'Box Type:'}
                     valueL={section.type}
                     valueR={section.orderNo}
                 />
-                <WL_WHMRowSingle
+                {/* <WL_WHMRowSingle
                     keyL={'Order No:'}
                     //   keyR={'Destination :'}
                     valueL={section.vehicalNo}
                 // valueR={section.destination}
-                />
+                /> */}
                 <WL_WHMRowSingle
                     keyL={'Pallet Quantity:'}
                     //   keyR={'Destination :'}
@@ -202,7 +202,7 @@ export const WH_Inbound = ({ navigation }: any) => {
                 />
 
                 <WL_WHMRowSingle
-                    keyL={'3rd party pallet ID :'}
+                    keyL={'3rd Party PAL ID:'}
                     valueL={section.bussinesPartner}
                 />
                 <WL_WHMRowSingle
@@ -247,7 +247,7 @@ export const WH_Inbound = ({ navigation }: any) => {
                     valueL={section.transportCompany}
                 />
                 <WL_WHMRowSingle
-                    keyL={'Mode Of Transport :'}
+                    keyL={'Mode of Transportation :'}
                     valueL={section.modeOfTransport}
                 />
 
@@ -259,8 +259,6 @@ export const WH_Inbound = ({ navigation }: any) => {
                     keyL={'Employee :'}
                     valueL={section.Employee}
                 />
-
-
             </View>
         );
     };
@@ -324,7 +322,7 @@ export const WH_Inbound = ({ navigation }: any) => {
                 titlesecondIn={'Business Partner'} placeholdersecondIn={'Partner name'}
 
                 thirdIn={item} setthirdIn={setsetItem}
-                titlethirdIn={'Location'} placeholderthirdIn={'WareHouse Locaion'}
+                titlethirdIn={'Location'} placeholderthirdIn={'WareHouse Location'}
 
                 fourthIn={item} setfourthIn={setsetItem}
                 titlefourthIn={'Vehicle'} placeholderfourthIn={'Vehicle Type'}

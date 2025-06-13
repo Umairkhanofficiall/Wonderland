@@ -107,7 +107,7 @@ export const WH_PickPack = ({ navigation }: any) => {
         },
 
     ];
-        const renderHeaderPallet = (section, _, isActive) => {
+    const renderHeaderPallet = (section, _, isActive) => {
         return (
             <View
                 style={[isActive ? styles.WHMListDivH : styles.WHMListDivInAcH]}>
@@ -125,12 +125,12 @@ export const WH_PickPack = ({ navigation }: any) => {
                     valueL={section.type}
                     valueR={section.orderNo}
                 />
-                <WL_WHMRowSingle
+                {/* <WL_WHMRowSingle
                     keyL={'Order No:'}
                     //   keyR={'Destination :'}
                     valueL={section.vehicalNo}
                 // valueR={section.destination}
-                />
+                /> */}
                 <WL_WHMRowSingle
                     keyL={'Pallet Quantity:'}
                     //   keyR={'Destination :'}
@@ -158,7 +158,7 @@ export const WH_PickPack = ({ navigation }: any) => {
                 />
 
                 <WL_WHMRowSingle
-                    keyL={'3rd party pallet ID :'}
+                    keyL={'3rd Party PAL ID:'}
                     valueL={section.bussinesPartner}
                 />
                 <WL_WHMRowSingle
@@ -166,10 +166,10 @@ export const WH_PickPack = ({ navigation }: any) => {
                     valueL={section.Employee}
                 />
 
-                <WL_WHMRowSingle
+                {/* <WL_WHMRowSingle
                     keyL={'GGN :'}
                     valueL={section.Employee}
-                />
+                /> */}
 
                 <WL_WHMRowSingle
                     keyL={'Origin :'}
@@ -205,8 +205,8 @@ export const WH_PickPack = ({ navigation }: any) => {
                 <View style={styles.F2_FD_R}>
                     <View style={styles.f2}>
                         <WL_WHMRowSingle
-                            keyL={'Busines partner :'}
-                            valueL={'Star'}
+                            keyL={'Business Partner:'}
+                            valueL={'BP Name'}
                         />
                     </View>
                     <View style={[styles.F1_FD_R, styles.AI_C]}>
@@ -226,7 +226,7 @@ export const WH_PickPack = ({ navigation }: any) => {
                 />
                 <WL_WHMRowSingle
                     keyL={'Delivery Day:'}
-                    valueL={'Star'}
+                    valueL={'Some Day'}
                 />
 
             </View>
@@ -243,19 +243,19 @@ export const WH_PickPack = ({ navigation }: any) => {
                     valueR={'10'}
                 />
                 <WL_WHMRow
-                    keyL={'Picker Time :'}
+                    keyL={'Picker & Time:'}
                     keyR={'Allocated :'}
                     valueL={'10-20'}
                     valueR={'10'}
                 />
                 <WL_WHMRow
-                    keyL={'Picking Finished :'}
-                    keyR={'Packaging :'}
+                    keyL={'Picking Finished:'}
+                    keyR={'Packaging:'}
                     valueL={'10-20'}
                     valueR={'10'}
                 />
                 <WL_WHMRowSingle
-                    keyL={'Transport Company :'}
+                    keyL={'Transport Company:'}
                     valueL={'company'}
                 />
 
@@ -309,7 +309,7 @@ export const WH_PickPack = ({ navigation }: any) => {
             <Accordion
                 activeSections={activeSection}
                 sections={TodayTaskSearchData}
-                  renderHeader={renderHeaderPallet}
+                renderHeader={renderHeaderPallet}
                 renderContent={renderContentPallet}
                 onChange={updateSections}
                 duration={400}

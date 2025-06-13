@@ -138,7 +138,7 @@ export const WH_Management = ({ navigation }: any) => {
                 />
                 <WL_WHMRow
                     keyL={'Origin :'}
-                    keyR={'Availble :'}
+                    keyR={'Available:'}
                     valueL={section.origion}
                     valueR={section.availble}
                 />
@@ -158,13 +158,13 @@ export const WH_Management = ({ navigation }: any) => {
                 style={[isActive ? styles.WHMListDiv : styles.WHMListDivInAc]}>
                 <WL_WHMRow
                     keyL={'Origion :'}
-                    keyR={'boxType :'}
+                    keyR={'Box Type :'}
                     valueL={section.origion}
                     valueR={section.boxType}
                 />
                 <WL_WHMRow
-                    keyL={'controller :'}
-                    keyR={'supplier :'}
+                    keyL={'Controlled By :'}
+                    keyR={'Supplier :'}
                     valueL={section.controller}
                     valueR={section.supplier}
                 />
@@ -175,7 +175,7 @@ export const WH_Management = ({ navigation }: any) => {
                     valueR={section.palletID}
                 />
                 <WL_WHMRow
-                    keyL={'PalletType :'}
+                    keyL={'Pallet Type :'}
                     keyR={'Quantity :'}
                     valueL={section.palletType}
                     valueR={section.quantity}
@@ -188,7 +188,7 @@ export const WH_Management = ({ navigation }: any) => {
                 />
                 <WL_WHMRow
                     keyL={'3rd party pallet ID :'}
-                    keyR={'Bin Loc :'}
+                    keyR={'Bin Location :'}
                     valueL={section.thirdPartyPalletID}
                     valueR={section.binLoc}
                 />
