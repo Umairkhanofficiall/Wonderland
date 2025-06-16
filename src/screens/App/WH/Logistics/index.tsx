@@ -143,7 +143,10 @@ export const WH_Logistics = ({ navigation }: any) => {
                     valueR={section.destination}
                 />
 
-
+                <WL_WHMRowSingle
+                    keyL={'Transportation order:'}
+                    valueL={section.pallets}
+                />
 
 
             </View>
@@ -181,10 +184,7 @@ export const WH_Logistics = ({ navigation }: any) => {
                     keyL={'Departure Day/Time:'}
                     valueL={section.pallets}
                 />
-                <WL_WHMRowSingle
-                    keyL={'Transport Order:'}
-                    valueL={section.pallets}
-                />
+
                 <WL_WHMRowSingle
                     keyL={'Departure Day/Time:'}
                     valueL={section.pallets}

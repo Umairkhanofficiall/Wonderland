@@ -82,7 +82,7 @@ export const AccountSecurity = ({ navigation }: any) => {
 
 
 
-      <Text style={styles.inputTitle}>Face ID Login</Text>
+      <Text style={styles.inputTitle}>BioMetric Login</Text>
       <WL_IconInputSwitch
         LeftIcon={FaceIDIcon}
         val={switchValF}
@@ -91,7 +91,7 @@ export const AccountSecurity = ({ navigation }: any) => {
         state={Email}
         setState={SetEmail}
         isEditAble={false}
-        placeholder={'Face ID Login'}
+        placeholder={'BioMetric Login'}
       />
 
       <Text style={styles.inputTitle}>Security Pin Login</Text>

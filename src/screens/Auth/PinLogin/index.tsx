@@ -145,7 +145,7 @@ export const PinLogin = ({ navigation }: any) => {
 
 
       <Pay_DescriptionC
-        Title={'App Version 0.0.3'}
+        Title={'App Version 0.0.4'}
       />
 
 

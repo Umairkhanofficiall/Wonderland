@@ -47,8 +47,8 @@ export const FaceSetting = ({ navigation }: any) => {
   return (
     <Screen>
       <View style={styles.container}>
-        <Button title="Login with Face ID" onPress={handleBiometricAuth} />
-        <Button title="Sign Out" onPress={signOut} />
+        {/* <Button title="Login with Face ID" onPress={handleBiometricAuth} />
+        <Button title="Sign Out" onPress={signOut} /> */}
       </View>
     </Screen>
   );

@@ -164,7 +164,7 @@ export const WH_Inbound = ({ navigation }: any) => {
                 <View style={styles.MT_L}></View>
 
                 <WL_WHMRow
-                    keyL={'Box Quantity:'} 
+                    keyL={'Box Quantity:'}
                     keyR={'Box Type:'}
                     valueL={section.type}
                     valueR={section.orderNo}
@@ -244,6 +244,10 @@ export const WH_Inbound = ({ navigation }: any) => {
                 />
                 <WL_WHMRowSingle
                     keyL={'Transport Company :'}
+                    valueL={section.transportCompany}
+                />
+                <WL_WHMRowSingle
+                    keyL={'3rd Party Dn No.:'}
                     valueL={section.transportCompany}
                 />
                 <WL_WHMRowSingle

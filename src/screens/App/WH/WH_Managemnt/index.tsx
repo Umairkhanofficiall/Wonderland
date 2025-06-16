@@ -25,6 +25,7 @@ import WL_ModalFilterWH from '../../../../ui/WL_ModalFilterWH';
 
 import QRCodeScanner from 'react-native-qrcode-scanner';
 import { RNCamera } from 'react-native-camera';
+import WL_WHMRowSingle from '../../../../ui/WL_WHMRowSingle';
 
 
 export const WH_Management = ({ navigation }: any) => {
@@ -156,11 +157,11 @@ export const WH_Management = ({ navigation }: any) => {
         return (
             <View
                 style={[isActive ? styles.WHMListDiv : styles.WHMListDivInAc]}>
-                <WL_WHMRow
-                    keyL={'Origion :'}
-                    keyR={'Box Type :'}
-                    valueL={section.origion}
-                    valueR={section.boxType}
+                <WL_WHMRowSingle
+                    //keyL={''}
+                    keyL={'Box Type :'}
+                   // valueR={section.origion}
+                    valueL={section.boxType}
                 />
                 <WL_WHMRow
                     keyL={'Controlled By :'}
@@ -206,7 +207,7 @@ export const WH_Management = ({ navigation }: any) => {
             />
 
             <WL_WHHeader
-                heading={'WH Items'}
+                heading={'Pallet Information'}
                 backPress={() => navigation.goBack()}
             />
             <View style={styles.FD_R_MH_4_MT_4_G_5}>
