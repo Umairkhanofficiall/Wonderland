@@ -15,6 +15,8 @@ import WareHouseINAC from '../assets/_BottomTab/WareHouseINAC';
 import WareHouseAC from '../assets/_BottomTab/WareHouseAC';
 import ReportINAC from '../assets/_BottomTab/ReportINAC';
 import ReportAC from '../assets/_BottomTab/ReportAC';
+import { WMSDashBoardMain } from '../screens/App/WMSDashboard';
+import { WMSStackNavigator } from './WMSNavigator';
 const BottomStack = createBottomTabNavigator();
 
 export const BottomTabNavigator = () => {
@@ -31,9 +33,9 @@ export const BottomTabNavigator = () => {
         },
         headerShown: false,
         tabBarActiveTintColor: colors.WL_Primary,
-      
+
       }}>
-      <BottomStack.Screen
+      {/* <BottomStack.Screen
         options={{
           tabBarIcon: ({ focused, color, size }) => (
             focused ? <DashBoardIconAC /> : <DashBoardIcon />
@@ -41,17 +43,17 @@ export const BottomTabNavigator = () => {
         }}
         name="Dashboard"
         component={DashBoardNavigator}
-      />
+      /> */}
 
-      {/* <BottomStack.Screen
+       <BottomStack.Screen
         options={{
           tabBarIcon: ({ focused, color, size }) => (
             focused ? <OrdersAC /> : <OrdersINAC />
           ),
         }}
-        name="Orders"
-        component={OrdersNavigator}
-      /> */}
+        name="WMSDashboard"
+        component={WMSStackNavigator}
+      /> 
 
       <BottomStack.Screen
         options={{

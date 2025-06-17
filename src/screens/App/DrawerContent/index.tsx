@@ -55,21 +55,25 @@ export function DrawerContent(props) {
 
           {/* Menu Items */}
           <TouchableOpacity style={styles.item}
-            onPress={() => props.navigation.navigate('Dashboard')}>
-            <DashBoardIconAC />
-            <Text style={styles.label}>Dashboard</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity style={styles.item}
-            onPress={() => props.navigation.navigate('WMSDashBoardMain')}>
-            <WMSDashBoardIcon />
-            <Text style={styles.label}>WMS Dashboard</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity style={styles.item}
             onPress={() => props.navigation.navigate('Warehouse')}>
             <DashBoardIconAC />
-            <Text style={styles.label}>Inventory</Text>
+            <Text style={styles.label}>Warehouse management system</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.item}
+            onPress={() => props.navigation.navigate('DashBoardMain')}>
+            <DashBoardIconAC />
+            <Text style={styles.label}>User roles and Permissions</Text>
+          </TouchableOpacity>
+
+
+
+
+
+          <TouchableOpacity style={styles.item}
+            onPress={() => props.navigation.navigate('WMSDashboard')}>
+            <WMSDashBoardIcon />
+            <Text style={styles.label}>WMS Dashboard</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.item}

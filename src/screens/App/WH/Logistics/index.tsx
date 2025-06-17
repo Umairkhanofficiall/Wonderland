@@ -196,11 +196,6 @@ export const WH_Logistics = ({ navigation }: any) => {
                     keyL={'Allocated:'}
                     valueL={section.pallets}
                 />
-
-                <WL_WHMRowSingle
-                    keyL={'Transport Company :'}
-                    valueL={section.transportCompany}
-                />
                 <WL_WHMRowSingle
                     keyL={'Pallet Quantity :'}
                     valueL={section.modeOfTransport}

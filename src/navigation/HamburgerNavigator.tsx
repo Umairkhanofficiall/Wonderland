@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { DashBoardMain } from '../screens/App/Dashboard';
 import { BottomTabNavigator } from './BottomTabNavigator';
 import { ProfileStackNavigator } from './ProfileNavigator';
-import { WMSDashBoardMain } from '../screens/App/WMSDashboard';
+import { WMSStackNavigator } from './WMSNavigator';
 const Drawer = createDrawerNavigator();
 // const initialRouteName = () => {
 //   return (
@@ -28,7 +28,8 @@ export const HamburgerNavigator = () => {
       drawerContent={props => <DrawerContent {...props} />}>
       <Drawer.Screen name="BottomTabNavigator" component={BottomTabNavigator} />
       <Drawer.Screen name="ProfileStackNavigator" component={ProfileStackNavigator} />
-      <Drawer.Screen name="WMSDashBoardMain" component={WMSDashBoardMain} />
+      <Drawer.Screen name="WMSStackNavigator" component={WMSStackNavigator} />
+      <Drawer.Screen name="DashBoardMain" component={DashBoardMain} />
     </Drawer.Navigator>
   );
 };
