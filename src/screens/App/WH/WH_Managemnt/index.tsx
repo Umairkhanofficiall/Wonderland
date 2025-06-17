@@ -160,12 +160,18 @@ export const WH_Management = ({ navigation }: any) => {
                 <WL_WHMRowSingle
                     //keyL={''}
                     keyL={'Box Type :'}
-                   // valueR={section.origion}
+                    // valueR={section.origion}
                     valueL={section.boxType}
                 />
                 <WL_WHMRow
                     keyL={'Controlled By :'}
                     keyR={'Supplier :'}
+                    valueL={section.controller}
+                    valueR={section.supplier}
+                />
+                <WL_WHMRow
+                    keyL={'Variety :'}
+                    keyR={'Packaging  :'}
                     valueL={section.controller}
                     valueR={section.supplier}
                 />

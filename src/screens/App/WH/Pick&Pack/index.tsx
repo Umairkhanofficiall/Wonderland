@@ -197,7 +197,7 @@ export const WH_PickPack = ({ navigation }: any) => {
                 <View style={styles.FD_R}>
                     <Text style={styles.WHMnHeaderNumberTxt}>{section?.number}</Text>
                     <View style={{ paddingTop: rfSpacing.m, marginLeft: rfSpacing.l }}>
-                        <Text style={styles.FS_XXL_C_H_FW_B}>Sale Order: {section?.itemName}</Text>
+                        <Text style={styles.FS_XXL_C_H_FW_B}>Item: {section?.itemName}</Text>
                     </View>
 
                 </View>
@@ -237,7 +237,7 @@ export const WH_PickPack = ({ navigation }: any) => {
             <View
                 style={[isActive ? styles.WHMListDiv : styles.WHMListDivInAc]}>
                 <WL_WHMRow
-                    keyL={'Item :'}
+                    keyL={'Sales order no :'}
                     keyR={'Quantity :'}
                     valueL={section.itemName}
                     valueR={'10'}

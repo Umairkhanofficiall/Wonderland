@@ -184,11 +184,6 @@ export const WH_Logistics = ({ navigation }: any) => {
                     keyL={'Departure Day/Time:'}
                     valueL={section.pallets}
                 />
-
-                <WL_WHMRowSingle
-                    keyL={'Departure Day/Time:'}
-                    valueL={section.pallets}
-                />
                 <WL_WHMRowSingle
                     keyL={'Unit:'}
                     valueL={section.pallets}
@@ -237,7 +232,7 @@ export const WH_Logistics = ({ navigation }: any) => {
                 ThemePress={() => Alert.alert('ThemePress')}
             />
             <WL_WHHeader
-                heading={'Search Results'}
+                heading={'Transportation information'}
                 backPress={() => navigation.goBack()}
             />
             <View style={{
