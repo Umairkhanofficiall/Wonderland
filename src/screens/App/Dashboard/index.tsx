@@ -190,7 +190,7 @@ export const DashBoardMain = ({ navigation }: any) => {
   return (
     <ScroolAuth>
       <WL_Header
-        heading={'Dashboard'}
+        heading={'Roles & Permissions'}
         MenuPress={() => navigation.dispatch(DrawerActions.openDrawer())}
         NotificationPress={() => Alert.alert('NotificationPress')}
         ThemePress={() => Alert.alert('ThemePress')}

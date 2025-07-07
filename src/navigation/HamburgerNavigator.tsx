@@ -6,6 +6,7 @@ import { DashBoardMain } from '../screens/App/Dashboard';
 import { BottomTabNavigator } from './BottomTabNavigator';
 import { ProfileStackNavigator } from './ProfileNavigator';
 import { WMSStackNavigator } from './WMSNavigator';
+import { Notifications } from '../screens/App/Notifications';
 const Drawer = createDrawerNavigator();
 // const initialRouteName = () => {
 //   return (
@@ -30,6 +31,7 @@ export const HamburgerNavigator = () => {
       <Drawer.Screen name="ProfileStackNavigator" component={ProfileStackNavigator} />
       <Drawer.Screen name="WMSStackNavigator" component={WMSStackNavigator} />
       <Drawer.Screen name="DashBoardMain" component={DashBoardMain} />
+      <Drawer.Screen name="Notifications" component={Notifications} />
     </Drawer.Navigator>
   );
 };

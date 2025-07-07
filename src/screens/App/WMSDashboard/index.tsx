@@ -201,7 +201,7 @@ export const WMSDashBoardMain = ({ navigation }: any) => {
         heading={'WMS Dashboard'}
         MenuPress={() => navigation.dispatch(DrawerActions.openDrawer())}
         //   MenuPress={() => Alert.alert('MenuPress')}
-        NotificationPress={() => Alert.alert('NotificationPress')}
+        NotificationPress={() => navigation.navigate('Notifications')}
         ThemePress={() => Alert.alert('ThemePress')}
       />
       <View style={styles.FD_R_MH_4_MT_4_G_5}>

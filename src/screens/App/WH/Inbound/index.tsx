@@ -256,7 +256,7 @@ export const WH_Inbound = ({ navigation }: any) => {
                 />
 
                 <WL_WHMRowSingle
-                    keyL={'Bussines Partner :'}
+                    keyL={'Business Partner :'}
                     valueL={section.bussinesPartner}
                 />
                 <WL_WHMRowSingle
