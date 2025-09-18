@@ -3,6 +3,7 @@ export default {
 
 
   WL_Primary: "#0B6FD1",
+  WL_Primarytest: "#0B6FD3",
   WL_White: '#ffffff',
   WL_BorderColor: "#C8C8C8",
   WL_HeadingColor: '#18191b',
